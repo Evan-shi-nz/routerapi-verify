@@ -35,6 +35,9 @@ DEFAULT_TRANSITION_NOTE_EN = (
 )
 
 
+SECRET_KEY_SUBSTRINGS = ("api_key", "apikey", "secret", "password", "authorization", "cookie")
+
+
 def redact_text(value: str) -> str:
     return SECRET_RE.sub("[REDACTED]", value or "")
 
@@ -45,26 +48,14 @@ def sanitize_json(obj: Any) -> Any:
     if isinstance(obj, list):
         return [sanitize_json(x) for x in obj]
     if isinstance(obj, dict):
-        return {
-            k: "[REDACTED]" if "key" in k.lower() or "token" in k.lower() and k not in {
-                "prompt_tokens",
-                "completion_tokens",
-                "total_tokens",
-                "tokens_per_sec",
-                "short_prompt_tokens",
-                "long_prompt_tokens",
-                "short_completion_tokens",
-                "long_completion_tokens",
-                "cached_tokens",
-                "text_tokens",
-                "audio_tokens",
-                "image_tokens",
-                "reasoning_tokens",
-                "input_tokens",
-                "output_tokens",
-            } else sanitize_json(v)
-            for k, v in obj.items()
-        }
+        out: dict[str, Any] = {}
+        for k, v in obj.items():
+            kl = k.lower()
+            if isinstance(v, str) and any(s in kl for s in SECRET_KEY_SUBSTRINGS):
+                out[k] = "[REDACTED]"
+            else:
+                out[k] = sanitize_json(v)
+        return out
     return obj
 
 
@@ -90,23 +81,43 @@ def parse_veridrop_report(
     run_url: str,
     tested_at: str,
 ) -> dict[str, Any]:
-    detectors = raw.get("detectors") or raw.get("results") or []
-    checks_total = len(detectors)
+    raw_detectors = raw.get("detectors") or raw.get("results") or []
+    active_detectors = [
+        d for d in raw_detectors
+        if isinstance(d, dict) and str(d.get("status", "")).lower() != "skip"
+    ]
+    checks_total = len(active_detectors)
     checks_passed = sum(
-        1 for d in detectors if str(d.get("status", "")).lower() == "pass"
+        1 for d in active_detectors if str(d.get("status", "")).lower() == "pass"
     )
 
-    overall_score = raw.get("overall_score")
+    overall_score = raw.get("total_score")
+    if overall_score is None:
+        overall_score = raw.get("overall_score")
     if overall_score is None:
         overall_score = raw.get("score", 0.0)
     score = round_score(float(overall_score))
 
-    verdict = "pass" if checks_total > 0 and checks_passed == checks_total and float(score) >= 85.0 else "fail"
+    raw_verdict = str(raw.get("verdict") or "").lower()
     if checks_total == 0:
         verdict = "error"
+    elif raw_verdict in ("pass", "passed") or (checks_passed == checks_total and float(score) >= 85.0):
+        verdict = "pass"
+    else:
+        verdict = "fail"
 
-    duration_s = raw.get("duration_seconds") or raw.get("elapsed_seconds") or 0
-    latency_ms = int(round(float(duration_s) * 1000)) if duration_s else 0
+    perf = raw.get("performance") if isinstance(raw.get("performance"), dict) else {}
+    latency_ms = 0
+    if isinstance(perf.get("total_latency_ms"), (int, float)) and perf["total_latency_ms"] > 0:
+        latency_ms = int(round(float(perf["total_latency_ms"])))
+    else:
+        duration_s = raw.get("duration_seconds") or raw.get("elapsed_seconds") or 0
+        if isinstance(duration_s, (int, float)) and duration_s > 0:
+            latency_ms = int(round(float(duration_s) * 1000))
+
+    tokens_per_sec = 0.0
+    if isinstance(perf.get("tokens_per_second"), (int, float)) and perf["tokens_per_second"] > 0:
+        tokens_per_sec = round(float(perf["tokens_per_second"]), 1)
 
     record: dict[str, Any] = {
         "id": record_id,
@@ -129,6 +140,8 @@ def parse_veridrop_report(
     }
     if latency_ms > 0:
         record["latency_ms"] = latency_ms
+    if tokens_per_sec > 0:
+        record["tokens_per_sec"] = tokens_per_sec
 
     if (
         record_id == "gemini-4"
@@ -143,7 +156,7 @@ def parse_veridrop_report(
     if verdict != "pass":
         failed_names = [
             str(d.get("name") or d.get("detector") or "unknown")
-            for d in detectors
+            for d in active_detectors
             if str(d.get("status", "")).lower() != "pass"
         ]
         record["error_summary"] = redact_text(", ".join(failed_names[:5]) or "veridrop_failed")
@@ -278,7 +291,7 @@ def write_summary_md(path: str, records: list[dict[str, Any]], run_url: str) -> 
         status = "✅ PASS" if r.get("verdict") == "pass" else "⚠️ REVIEW"
         checks = f"{r.get('checks_passed', 0)}/{r.get('checks_total', 0)}"
         lines.append(
-            f"| **{r['display_model']}** | \`{r['tested_model']}\` | {status} | **{r['score']}%** | {checks} | [GitHub Actions]({run_url}) |"
+            f"| **{r['display_model']}** | `{r['tested_model']}` | {status} | **{r['score']}%** | {checks} | [GitHub Actions]({run_url}) |"
         )
     lines.append("")
     with open(path, "a", encoding="utf-8") as f:
