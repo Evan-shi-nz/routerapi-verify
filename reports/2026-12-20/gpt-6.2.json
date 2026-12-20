@@ -7,7 +7,7 @@
   "api_key_masked": "[REDACTED]",
   "target_model": "gpt-6.2-sol",
   "mode": "standard",
-  "timestamp": "2026-12-20T13:47:36.941009Z",
+  "timestamp": "2026-12-20T13:59:52.937277Z",
   "total_score": 100.0,
   "verdict": "passed",
   "results": [
@@ -37,7 +37,7 @@
         },
         "reasoning_budget_exhausted": false
       },
-      "duration_ms": 3197,
+      "duration_ms": 3182,
       "error": null
     },
     {
@@ -52,14 +52,14 @@
         "model_match": true,
         "n_runs": 3,
         "completion_tokens_seq": [
-          34,
-          37,
-          33
+          36,
+          33,
+          34
         ],
-        "stability_cv": 0.049,
+        "stability_cv": 0.036,
         "stability_label": "stable"
       },
-      "duration_ms": 14158,
+      "duration_ms": 15767,
       "error": null
     },
     {
@@ -75,7 +75,7 @@
             "pass": true
           },
           "id_prefix": {
-            "value": "call_d6031cd3665c46d68947828b2fe83a31",
+            "value": "call_554bb0deef14401297304009e2830cb3",
             "pass": true
           },
           "type": {
@@ -96,7 +96,7 @@
         },
         "finish_reason": "tool_calls"
       },
-      "duration_ms": 5915,
+      "duration_ms": 6291,
       "error": null
     },
     {
@@ -117,7 +117,7 @@
         "evaluation_zh": "结构化输出正常: 返回内容是纯 JSON,且字段符合 schema。",
         "finish_reason": "stop"
       },
-      "duration_ms": 5762,
+      "duration_ms": 6746,
       "error": null
     },
     {
@@ -162,7 +162,7 @@
         "usage_match": true,
         "stream_chunk_count": 7
       },
-      "duration_ms": 13755,
+      "duration_ms": 13279,
       "error": null
     },
     {
@@ -265,7 +265,7 @@
         "risk_level": "low",
         "evaluation_zh": "Token 数基本可信: usage 加法自洽,加长文本带来的 token 增量合理,流式和非流式统计也能对上。"
       },
-      "duration_ms": 16902,
+      "duration_ms": 16673,
       "error": null
     },
     {
@@ -280,23 +280,6 @@
         "major_issue_count": 0,
         "issues": [],
         "fingerprints": [
-          {
-            "id_prefix": "chatcmpl-",
-            "object": "chat.completion",
-            "model": "gpt-6.2-sol",
-            "finish_reasons": [
-              "stop"
-            ],
-            "system_fingerprint_present": false,
-            "tool_call_id_prefixes": [],
-            "usage_keys": [
-              "completion_tokens",
-              "completion_tokens_details",
-              "prompt_tokens",
-              "prompt_tokens_details",
-              "total_tokens"
-            ]
-          },
           {
             "id_prefix": "chatcmpl-",
             "object": "chat.completion",
@@ -434,6 +417,23 @@
               "prompt_tokens_details",
               "total_tokens"
             ]
+          },
+          {
+            "id_prefix": "chatcmpl-",
+            "object": "chat.completion",
+            "model": "gpt-6.2-sol",
+            "finish_reasons": [
+              "stop"
+            ],
+            "system_fingerprint_present": false,
+            "tool_call_id_prefixes": [],
+            "usage_keys": [
+              "completion_tokens",
+              "completion_tokens_details",
+              "prompt_tokens",
+              "prompt_tokens_details",
+              "total_tokens"
+            ]
           }
         ]
       },
@@ -454,12 +454,12 @@
     }
   ],
   "performance": {
-    "total_latency_ms": 16925,
-    "ttft_ms": 3139,
+    "total_latency_ms": 16690,
+    "ttft_ms": 2149,
     "tokens_per_second": null,
     "usage": {
       "input_tokens": 345,
-      "output_tokens": 189,
+      "output_tokens": 188,
       "cache_read_input_tokens": null,
       "cache_creation_input_tokens": null,
       "server_tool_use": null

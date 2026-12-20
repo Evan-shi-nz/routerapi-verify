@@ -7,44 +7,39 @@
   "api_key_masked": "[REDACTED]",
   "target_model": "gemini-4-neon",
   "mode": "standard",
-  "timestamp": "2026-12-20T13:48:24.679186Z",
-  "total_score": 81.5,
-  "verdict": "passed",
+  "timestamp": "2026-12-20T14:00:42.925424Z",
+  "total_score": 66.5,
+  "verdict": "marginal",
   "results": [
     {
       "name": "basic_request",
       "display_name": "基础请求",
-      "status": "pass",
-      "score": 100.0,
+      "status": "fail",
+      "score": 0.0,
       "weight": 15.0,
       "details": {
-        "response_text": "pong",
+        "response_text": "",
         "object": "chat.completion",
-        "model": "gemini-4-neon-xhigh",
-        "id": "chatcmpl-202612201347381003822798268d9d6p1BntRch",
-        "finish_reason": "stop",
+        "model": "gemini-4-neon-high",
+        "id": "chatcmpl-202612201359537968802108268d9d6QKRBJ8bQ",
+        "finish_reason": "length",
         "usage": {
           "prompt_tokens": 39,
-          "completion_tokens": 24,
-          "total_tokens": 63,
+          "completion_tokens": 64,
+          "total_tokens": 103,
           "billing_usage": {
             "source": "gemini_chat",
             "semantic": "gemini",
             "gemini_usage_metadata": {
               "promptTokenCount": 39,
               "toolUsePromptTokenCount": 0,
-              "candidatesTokenCount": 2,
-              "totalTokenCount": 63,
-              "thoughtsTokenCount": 22,
+              "candidatesTokenCount": 0,
+              "totalTokenCount": 103,
+              "thoughtsTokenCount": 64,
               "cachedContentTokenCount": 0,
               "promptTokensDetails": [],
               "toolUsePromptTokensDetails": [],
-              "candidatesTokensDetails": [
-                {
-                  "modality": "TEXT",
-                  "tokenCount": 2
-                }
-              ]
+              "candidatesTokensDetails": []
             }
           },
           "prompt_tokens_details": {
@@ -54,10 +49,10 @@
             "image_tokens": 0
           },
           "completion_tokens_details": {
-            "text_tokens": 2,
+            "text_tokens": 0,
             "audio_tokens": 0,
             "image_tokens": 0,
-            "reasoning_tokens": 22
+            "reasoning_tokens": 64
           },
           "input_tokens": 0,
           "output_tokens": 0,
@@ -66,7 +61,7 @@
           "claude_cache_creation_1_h_tokens": 0
         }
       },
-      "duration_ms": 4682,
+      "duration_ms": 3967,
       "error": null
     },
     {
@@ -77,9 +72,9 @@
       "weight": 15.0,
       "details": {
         "request_model": "gemini-4-neon",
-        "response_model": "gemini-4-neon-xhigh",
+        "response_model": "gemini-4-neon-high",
         "model_match": true,
-        "response_id": "chatcmpl-202612201347424691070448268d9d6Fk9zwGJD",
+        "response_id": "chatcmpl-202612201359579499856528268d9d6QCzPwcHS",
         "response_object": "chat.completion",
         "n_runs": 3,
         "completion_tokens_seq": [
@@ -90,7 +85,7 @@
         "stability_cv": 0.0,
         "stability_label": "stable"
       },
-      "duration_ms": 43469,
+      "duration_ms": 44823,
       "error": null
     },
     {
@@ -110,7 +105,7 @@
         "message_text": "",
         "evaluation_zh": "函数调用没有真正生效: 请求强制了 tool_choice,但响应里没有 tool_calls 数组。中转站可能没透传 OpenAI tool 字段。"
       },
-      "duration_ms": 13108,
+      "duration_ms": 13170,
       "error": null
     },
     {
@@ -120,7 +115,7 @@
       "score": 100.0,
       "weight": 15.0,
       "details": {
-        "response_text": "{\"ok\": true, \"nonce\": \"gemini-detector\"}",
+        "response_text": "{\"ok\":true,\"nonce\":\"gemini-detector\"}",
         "parsed": {
           "ok": true,
           "nonce": "gemini-detector"
@@ -131,7 +126,7 @@
         "finish_reason": "stop",
         "evaluation_zh": "结构化输出正常: 返回内容是纯 JSON 且符合 schema。"
       },
-      "duration_ms": 19236,
+      "duration_ms": 18252,
       "error": null
     },
     {
@@ -191,8 +186,8 @@
         },
         "stream_usage": {
           "prompt_tokens": 43,
-          "completion_tokens": 43,
-          "total_tokens": 86,
+          "completion_tokens": 72,
+          "total_tokens": 115,
           "billing_usage": {
             "source": "gemini_chat",
             "semantic": "gemini",
@@ -200,8 +195,8 @@
               "promptTokenCount": 43,
               "toolUsePromptTokenCount": 0,
               "candidatesTokenCount": 6,
-              "totalTokenCount": 86,
-              "thoughtsTokenCount": 37,
+              "totalTokenCount": 115,
+              "thoughtsTokenCount": 66,
               "cachedContentTokenCount": 0,
               "promptTokensDetails": [],
               "toolUsePromptTokensDetails": [],
@@ -223,7 +218,7 @@
             "text_tokens": 6,
             "audio_tokens": 0,
             "image_tokens": 0,
-            "reasoning_tokens": 37
+            "reasoning_tokens": 66
           },
           "input_tokens": 0,
           "output_tokens": 0,
@@ -235,7 +230,7 @@
         "stream_chunk_count": 4,
         "evaluation_zh": "流式与非流式响应基本一致: 文本、结束原因和 usage 三者吻合。"
       },
-      "duration_ms": 35517,
+      "duration_ms": 37752,
       "error": null
     },
     {
@@ -250,8 +245,8 @@
             "pass": true,
             "short_usage": {
               "prompt_tokens": 39,
-              "completion_tokens": 30,
-              "total_tokens": 69,
+              "completion_tokens": 28,
+              "total_tokens": 67,
               "billing_usage": {
                 "source": "gemini_chat",
                 "semantic": "gemini",
@@ -259,8 +254,8 @@
                   "promptTokenCount": 39,
                   "toolUsePromptTokenCount": 0,
                   "candidatesTokenCount": 2,
-                  "totalTokenCount": 69,
-                  "thoughtsTokenCount": 28,
+                  "totalTokenCount": 67,
+                  "thoughtsTokenCount": 26,
                   "cachedContentTokenCount": 0,
                   "promptTokensDetails": [],
                   "toolUsePromptTokensDetails": [],
@@ -282,7 +277,7 @@
                 "text_tokens": 2,
                 "audio_tokens": 0,
                 "image_tokens": 0,
-                "reasoning_tokens": 28
+                "reasoning_tokens": 26
               },
               "input_tokens": 0,
               "output_tokens": 0,
@@ -292,8 +287,8 @@
             },
             "long_usage": {
               "prompt_tokens": 123,
-              "completion_tokens": 35,
-              "total_tokens": 158,
+              "completion_tokens": 92,
+              "total_tokens": 215,
               "billing_usage": {
                 "source": "gemini_chat",
                 "semantic": "gemini",
@@ -301,8 +296,8 @@
                   "promptTokenCount": 123,
                   "toolUsePromptTokenCount": 0,
                   "candidatesTokenCount": 2,
-                  "totalTokenCount": 158,
-                  "thoughtsTokenCount": 33,
+                  "totalTokenCount": 215,
+                  "thoughtsTokenCount": 90,
                   "cachedContentTokenCount": 0,
                   "promptTokensDetails": [],
                   "toolUsePromptTokensDetails": [],
@@ -324,7 +319,7 @@
                 "text_tokens": 2,
                 "audio_tokens": 0,
                 "image_tokens": 0,
-                "reasoning_tokens": 33
+                "reasoning_tokens": 90
               },
               "input_tokens": 0,
               "output_tokens": 0,
@@ -348,8 +343,8 @@
             "pass": true
           },
           "completion_tokens": {
-            "short_completion_tokens": 30,
-            "long_completion_tokens": 35,
+            "short_completion_tokens": 28,
+            "long_completion_tokens": 92,
             "short_text": "ok",
             "long_text": "ok",
             "pass": true
@@ -357,8 +352,8 @@
           "stream_usage": {
             "non_stream_usage": {
               "prompt_tokens": 39,
-              "completion_tokens": 30,
-              "total_tokens": 69,
+              "completion_tokens": 28,
+              "total_tokens": 67,
               "billing_usage": {
                 "source": "gemini_chat",
                 "semantic": "gemini",
@@ -366,8 +361,8 @@
                   "promptTokenCount": 39,
                   "toolUsePromptTokenCount": 0,
                   "candidatesTokenCount": 2,
-                  "totalTokenCount": 69,
-                  "thoughtsTokenCount": 28,
+                  "totalTokenCount": 67,
+                  "thoughtsTokenCount": 26,
                   "cachedContentTokenCount": 0,
                   "promptTokensDetails": [],
                   "toolUsePromptTokensDetails": [],
@@ -389,7 +384,7 @@
                 "text_tokens": 2,
                 "audio_tokens": 0,
                 "image_tokens": 0,
-                "reasoning_tokens": 28
+                "reasoning_tokens": 26
               },
               "input_tokens": 0,
               "output_tokens": 0,
@@ -399,8 +394,8 @@
             },
             "stream_usage": {
               "prompt_tokens": 39,
-              "completion_tokens": 33,
-              "total_tokens": 72,
+              "completion_tokens": 23,
+              "total_tokens": 62,
               "billing_usage": {
                 "source": "gemini_chat",
                 "semantic": "gemini",
@@ -408,8 +403,8 @@
                   "promptTokenCount": 39,
                   "toolUsePromptTokenCount": 0,
                   "candidatesTokenCount": 2,
-                  "totalTokenCount": 72,
-                  "thoughtsTokenCount": 31,
+                  "totalTokenCount": 62,
+                  "thoughtsTokenCount": 21,
                   "cachedContentTokenCount": 0,
                   "promptTokensDetails": [],
                   "toolUsePromptTokensDetails": [],
@@ -431,7 +426,7 @@
                 "text_tokens": 2,
                 "audio_tokens": 0,
                 "image_tokens": 0,
-                "reasoning_tokens": 31
+                "reasoning_tokens": 21
               },
               "input_tokens": 0,
               "output_tokens": 0,
@@ -447,7 +442,7 @@
         },
         "evaluation_zh": "Token 用量基本可信: usage 字段完整,total = prompt + completion 自洽,长 prompt 增量合理。"
       },
-      "duration_ms": 47363,
+      "duration_ms": 49596,
       "error": null
     },
     {
@@ -467,12 +462,12 @@
     }
   ],
   "performance": {
-    "total_latency_ms": 47385,
-    "ttft_ms": 3641,
+    "total_latency_ms": 49612,
+    "ttft_ms": 4448,
     "tokens_per_second": null,
     "usage": {
       "input_tokens": 813,
-      "output_tokens": 834,
+      "output_tokens": 963,
       "cache_read_input_tokens": null,
       "cache_creation_input_tokens": null,
       "server_tool_use": null
@@ -480,7 +475,7 @@
     "request_count": 11,
     "backoff_events": 0
   },
-  "summary": "通过",
+  "summary": "基本合格",
   "run_error": null,
   "self_reported_identity": null,
   "detected_non_anthropic_brands": []
