@@ -7,8 +7,8 @@
   "api_key_masked": "[REDACTED]",
   "target_model": "gemini-4-neon",
   "mode": "standard",
-  "timestamp": "2026-12-20T13:25:29.403356Z",
-  "total_score": 96.5,
+  "timestamp": "2026-12-20T13:48:24.679186Z",
+  "total_score": 81.5,
   "verdict": "passed",
   "results": [
     {
@@ -21,37 +21,52 @@
         "response_text": "pong",
         "object": "chat.completion",
         "model": "gemini-4-neon-xhigh",
-        "id": "chatcmpl-202612201324378382298398268d9d6ybITPdxg",
+        "id": "chatcmpl-202612201347381003822798268d9d6p1BntRch",
         "finish_reason": "stop",
         "usage": {
           "prompt_tokens": 39,
-          "completion_tokens": 54,
-          "total_tokens": 93,
+          "completion_tokens": 24,
+          "total_tokens": 63,
           "billing_usage": {
             "source": "gemini_chat",
             "semantic": "gemini",
             "gemini_usage_metadata": {
-              "promptTokenCount": "[REDACTED]",
-              "toolUsePromptTokenCount": "[REDACTED]",
-              "candidatesTokenCount": "[REDACTED]",
-              "totalTokenCount": "[REDACTED]",
-              "thoughtsTokenCount": "[REDACTED]",
-              "cachedContentTokenCount": "[REDACTED]",
-              "promptTokensDetails": "[REDACTED]",
-              "toolUsePromptTokensDetails": "[REDACTED]",
-              "candidatesTokensDetails": "[REDACTED]"
+              "promptTokenCount": 39,
+              "toolUsePromptTokenCount": 0,
+              "candidatesTokenCount": 2,
+              "totalTokenCount": 63,
+              "thoughtsTokenCount": 22,
+              "cachedContentTokenCount": 0,
+              "promptTokensDetails": [],
+              "toolUsePromptTokensDetails": [],
+              "candidatesTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 2
+                }
+              ]
             }
           },
-          "prompt_tokens_details": "[REDACTED]",
-          "completion_tokens_details": "[REDACTED]",
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 39,
+            "audio_tokens": 0,
+            "image_tokens": 0
+          },
+          "completion_tokens_details": {
+            "text_tokens": 2,
+            "audio_tokens": 0,
+            "image_tokens": 0,
+            "reasoning_tokens": 22
+          },
           "input_tokens": 0,
           "output_tokens": 0,
-          "input_tokens_details": "[REDACTED]",
-          "claude_cache_creation_5_m_tokens": "[REDACTED]",
-          "claude_cache_creation_1_h_tokens": "[REDACTED]"
+          "input_tokens_details": null,
+          "claude_cache_creation_5_m_tokens": 0,
+          "claude_cache_creation_1_h_tokens": 0
         }
       },
-      "duration_ms": 4998,
+      "duration_ms": 4682,
       "error": null
     },
     {
@@ -64,52 +79,38 @@
         "request_model": "gemini-4-neon",
         "response_model": "gemini-4-neon-xhigh",
         "model_match": true,
-        "response_id": "chatcmpl-202612201324428309833158268d9d6z17uTAc2",
+        "response_id": "chatcmpl-202612201347424691070448268d9d6Fk9zwGJD",
         "response_object": "chat.completion",
         "n_runs": 3,
-        "completion_tokens_seq": "[REDACTED]",
+        "completion_tokens_seq": [
+          60,
+          60,
+          60
+        ],
         "stability_cv": 0.0,
         "stability_label": "stable"
       },
-      "duration_ms": 47089,
+      "duration_ms": 43469,
       "error": null
     },
     {
       "name": "function_calling",
       "display_name": "函数调用",
-      "status": "pass",
-      "score": 100.0,
+      "status": "fail",
+      "score": 0.0,
       "weight": 15.0,
       "details": {
         "sub_checks": {
           "has_tool_call": {
-            "value": true,
-            "pass": true
-          },
-          "id_prefix": {
-            "value": "call_2270716542286030687",
-            "pass": true
-          },
-          "type": {
-            "value": "function",
-            "pass": true
-          },
-          "name": {
-            "value": "get_current_weather",
-            "pass": true
-          },
-          "arguments_json": {
-            "value": {
-              "city": "Boston, MA",
-              "unit": "celsius"
-            },
-            "pass": true
+            "value": false,
+            "pass": false
           }
         },
-        "finish_reason": "tool_calls",
-        "evaluation_zh": "函数调用正常: 返回的 tool_calls 字段、call_ ID、function name 和 arguments JSON 都符合 OpenAI 规范。"
+        "finish_reason": "length",
+        "message_text": "",
+        "evaluation_zh": "函数调用没有真正生效: 请求强制了 tool_choice,但响应里没有 tool_calls 数组。中转站可能没透传 OpenAI tool 字段。"
       },
-      "duration_ms": 15385,
+      "duration_ms": 13108,
       "error": null
     },
     {
@@ -130,7 +131,7 @@
         "finish_reason": "stop",
         "evaluation_zh": "结构化输出正常: 返回内容是纯 JSON 且符合 schema。"
       },
-      "duration_ms": 21608,
+      "duration_ms": 19236,
       "error": null
     },
     {
@@ -148,63 +149,93 @@
         "finish_match": true,
         "non_stream_usage": {
           "prompt_tokens": 43,
+          "completion_tokens": 74,
+          "total_tokens": 117,
+          "billing_usage": {
+            "source": "gemini_chat",
+            "semantic": "gemini",
+            "gemini_usage_metadata": {
+              "promptTokenCount": 43,
+              "toolUsePromptTokenCount": 0,
+              "candidatesTokenCount": 6,
+              "totalTokenCount": 117,
+              "thoughtsTokenCount": 68,
+              "cachedContentTokenCount": 0,
+              "promptTokensDetails": [],
+              "toolUsePromptTokensDetails": [],
+              "candidatesTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 6
+                }
+              ]
+            }
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 43,
+            "audio_tokens": 0,
+            "image_tokens": 0
+          },
+          "completion_tokens_details": {
+            "text_tokens": 6,
+            "audio_tokens": 0,
+            "image_tokens": 0,
+            "reasoning_tokens": 68
+          },
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "input_tokens_details": null,
+          "claude_cache_creation_5_m_tokens": 0,
+          "claude_cache_creation_1_h_tokens": 0
+        },
+        "stream_usage": {
+          "prompt_tokens": 43,
           "completion_tokens": 43,
           "total_tokens": 86,
           "billing_usage": {
             "source": "gemini_chat",
             "semantic": "gemini",
             "gemini_usage_metadata": {
-              "promptTokenCount": "[REDACTED]",
-              "toolUsePromptTokenCount": "[REDACTED]",
-              "candidatesTokenCount": "[REDACTED]",
-              "totalTokenCount": "[REDACTED]",
-              "thoughtsTokenCount": "[REDACTED]",
-              "cachedContentTokenCount": "[REDACTED]",
-              "promptTokensDetails": "[REDACTED]",
-              "toolUsePromptTokensDetails": "[REDACTED]",
-              "candidatesTokensDetails": "[REDACTED]"
+              "promptTokenCount": 43,
+              "toolUsePromptTokenCount": 0,
+              "candidatesTokenCount": 6,
+              "totalTokenCount": 86,
+              "thoughtsTokenCount": 37,
+              "cachedContentTokenCount": 0,
+              "promptTokensDetails": [],
+              "toolUsePromptTokensDetails": [],
+              "candidatesTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 6
+                }
+              ]
             }
           },
-          "prompt_tokens_details": "[REDACTED]",
-          "completion_tokens_details": "[REDACTED]",
-          "input_tokens": 0,
-          "output_tokens": 0,
-          "input_tokens_details": "[REDACTED]",
-          "claude_cache_creation_5_m_tokens": "[REDACTED]",
-          "claude_cache_creation_1_h_tokens": "[REDACTED]"
-        },
-        "stream_usage": {
-          "prompt_tokens": 43,
-          "completion_tokens": 48,
-          "total_tokens": 91,
-          "billing_usage": {
-            "source": "gemini_chat",
-            "semantic": "gemini",
-            "gemini_usage_metadata": {
-              "promptTokenCount": "[REDACTED]",
-              "toolUsePromptTokenCount": "[REDACTED]",
-              "candidatesTokenCount": "[REDACTED]",
-              "totalTokenCount": "[REDACTED]",
-              "thoughtsTokenCount": "[REDACTED]",
-              "cachedContentTokenCount": "[REDACTED]",
-              "promptTokensDetails": "[REDACTED]",
-              "toolUsePromptTokensDetails": "[REDACTED]",
-              "candidatesTokensDetails": "[REDACTED]"
-            }
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 43,
+            "audio_tokens": 0,
+            "image_tokens": 0
           },
-          "prompt_tokens_details": "[REDACTED]",
-          "completion_tokens_details": "[REDACTED]",
+          "completion_tokens_details": {
+            "text_tokens": 6,
+            "audio_tokens": 0,
+            "image_tokens": 0,
+            "reasoning_tokens": 37
+          },
           "input_tokens": 0,
           "output_tokens": 0,
-          "input_tokens_details": "[REDACTED]",
-          "claude_cache_creation_5_m_tokens": "[REDACTED]",
-          "claude_cache_creation_1_h_tokens": "[REDACTED]"
+          "input_tokens_details": null,
+          "claude_cache_creation_5_m_tokens": 0,
+          "claude_cache_creation_1_h_tokens": 0
         },
         "usage_match": false,
         "stream_chunk_count": 4,
         "evaluation_zh": "流式与非流式响应基本一致: 文本、结束原因和 usage 三者吻合。"
       },
-      "duration_ms": 39037,
+      "duration_ms": 35517,
       "error": null
     },
     {
@@ -219,67 +250,106 @@
             "pass": true,
             "short_usage": {
               "prompt_tokens": 39,
-              "completion_tokens": 73,
-              "total_tokens": 112,
+              "completion_tokens": 30,
+              "total_tokens": 69,
               "billing_usage": {
                 "source": "gemini_chat",
                 "semantic": "gemini",
                 "gemini_usage_metadata": {
-                  "promptTokenCount": "[REDACTED]",
-                  "toolUsePromptTokenCount": "[REDACTED]",
-                  "candidatesTokenCount": "[REDACTED]",
-                  "totalTokenCount": "[REDACTED]",
-                  "thoughtsTokenCount": "[REDACTED]",
-                  "cachedContentTokenCount": "[REDACTED]",
-                  "promptTokensDetails": "[REDACTED]",
-                  "toolUsePromptTokensDetails": "[REDACTED]",
-                  "candidatesTokensDetails": "[REDACTED]"
+                  "promptTokenCount": 39,
+                  "toolUsePromptTokenCount": 0,
+                  "candidatesTokenCount": 2,
+                  "totalTokenCount": 69,
+                  "thoughtsTokenCount": 28,
+                  "cachedContentTokenCount": 0,
+                  "promptTokensDetails": [],
+                  "toolUsePromptTokensDetails": [],
+                  "candidatesTokensDetails": [
+                    {
+                      "modality": "TEXT",
+                      "tokenCount": 2
+                    }
+                  ]
                 }
               },
-              "prompt_tokens_details": "[REDACTED]",
-              "completion_tokens_details": "[REDACTED]",
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "text_tokens": 39,
+                "audio_tokens": 0,
+                "image_tokens": 0
+              },
+              "completion_tokens_details": {
+                "text_tokens": 2,
+                "audio_tokens": 0,
+                "image_tokens": 0,
+                "reasoning_tokens": 28
+              },
               "input_tokens": 0,
               "output_tokens": 0,
-              "input_tokens_details": "[REDACTED]",
-              "claude_cache_creation_5_m_tokens": "[REDACTED]",
-              "claude_cache_creation_1_h_tokens": "[REDACTED]"
+              "input_tokens_details": null,
+              "claude_cache_creation_5_m_tokens": 0,
+              "claude_cache_creation_1_h_tokens": 0
             },
             "long_usage": {
               "prompt_tokens": 123,
-              "completion_tokens": 22,
-              "total_tokens": 145,
+              "completion_tokens": 35,
+              "total_tokens": 158,
               "billing_usage": {
                 "source": "gemini_chat",
                 "semantic": "gemini",
                 "gemini_usage_metadata": {
-                  "promptTokenCount": "[REDACTED]",
-                  "toolUsePromptTokenCount": "[REDACTED]",
-                  "candidatesTokenCount": "[REDACTED]",
-                  "totalTokenCount": "[REDACTED]",
-                  "thoughtsTokenCount": "[REDACTED]",
-                  "cachedContentTokenCount": "[REDACTED]",
-                  "promptTokensDetails": "[REDACTED]",
-                  "toolUsePromptTokensDetails": "[REDACTED]",
-                  "candidatesTokensDetails": "[REDACTED]"
+                  "promptTokenCount": 123,
+                  "toolUsePromptTokenCount": 0,
+                  "candidatesTokenCount": 2,
+                  "totalTokenCount": 158,
+                  "thoughtsTokenCount": 33,
+                  "cachedContentTokenCount": 0,
+                  "promptTokensDetails": [],
+                  "toolUsePromptTokensDetails": [],
+                  "candidatesTokensDetails": [
+                    {
+                      "modality": "TEXT",
+                      "tokenCount": 2
+                    }
+                  ]
                 }
               },
-              "prompt_tokens_details": "[REDACTED]",
-              "completion_tokens_details": "[REDACTED]",
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "text_tokens": 123,
+                "audio_tokens": 0,
+                "image_tokens": 0
+              },
+              "completion_tokens_details": {
+                "text_tokens": 2,
+                "audio_tokens": 0,
+                "image_tokens": 0,
+                "reasoning_tokens": 33
+              },
               "input_tokens": 0,
               "output_tokens": 0,
-              "input_tokens_details": "[REDACTED]",
-              "claude_cache_creation_5_m_tokens": "[REDACTED]",
-              "claude_cache_creation_1_h_tokens": "[REDACTED]"
+              "input_tokens_details": null,
+              "claude_cache_creation_5_m_tokens": 0,
+              "claude_cache_creation_1_h_tokens": 0
             }
           },
           "usage_arithmetic": {
             "pass": true,
             "note": "total_tokens 应等于 prompt_tokens + completion_tokens"
           },
-          "prompt_token_delta": "[REDACTED]",
+          "prompt_token_delta": {
+            "short_prompt_tokens": 39,
+            "long_prompt_tokens": 123,
+            "delta": 84,
+            "expected_range": [
+              45,
+              140
+            ],
+            "pass": true
+          },
           "completion_tokens": {
-            "short_completion_tokens": 73,
-            "long_completion_tokens": 22,
+            "short_completion_tokens": 30,
+            "long_completion_tokens": 35,
             "short_text": "ok",
             "long_text": "ok",
             "pass": true
@@ -287,57 +357,87 @@
           "stream_usage": {
             "non_stream_usage": {
               "prompt_tokens": 39,
-              "completion_tokens": 73,
-              "total_tokens": 112,
+              "completion_tokens": 30,
+              "total_tokens": 69,
               "billing_usage": {
                 "source": "gemini_chat",
                 "semantic": "gemini",
                 "gemini_usage_metadata": {
-                  "promptTokenCount": "[REDACTED]",
-                  "toolUsePromptTokenCount": "[REDACTED]",
-                  "candidatesTokenCount": "[REDACTED]",
-                  "totalTokenCount": "[REDACTED]",
-                  "thoughtsTokenCount": "[REDACTED]",
-                  "cachedContentTokenCount": "[REDACTED]",
-                  "promptTokensDetails": "[REDACTED]",
-                  "toolUsePromptTokensDetails": "[REDACTED]",
-                  "candidatesTokensDetails": "[REDACTED]"
+                  "promptTokenCount": 39,
+                  "toolUsePromptTokenCount": 0,
+                  "candidatesTokenCount": 2,
+                  "totalTokenCount": 69,
+                  "thoughtsTokenCount": 28,
+                  "cachedContentTokenCount": 0,
+                  "promptTokensDetails": [],
+                  "toolUsePromptTokensDetails": [],
+                  "candidatesTokensDetails": [
+                    {
+                      "modality": "TEXT",
+                      "tokenCount": 2
+                    }
+                  ]
                 }
               },
-              "prompt_tokens_details": "[REDACTED]",
-              "completion_tokens_details": "[REDACTED]",
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "text_tokens": 39,
+                "audio_tokens": 0,
+                "image_tokens": 0
+              },
+              "completion_tokens_details": {
+                "text_tokens": 2,
+                "audio_tokens": 0,
+                "image_tokens": 0,
+                "reasoning_tokens": 28
+              },
               "input_tokens": 0,
               "output_tokens": 0,
-              "input_tokens_details": "[REDACTED]",
-              "claude_cache_creation_5_m_tokens": "[REDACTED]",
-              "claude_cache_creation_1_h_tokens": "[REDACTED]"
+              "input_tokens_details": null,
+              "claude_cache_creation_5_m_tokens": 0,
+              "claude_cache_creation_1_h_tokens": 0
             },
             "stream_usage": {
               "prompt_tokens": 39,
-              "completion_tokens": 25,
-              "total_tokens": 64,
+              "completion_tokens": 33,
+              "total_tokens": 72,
               "billing_usage": {
                 "source": "gemini_chat",
                 "semantic": "gemini",
                 "gemini_usage_metadata": {
-                  "promptTokenCount": "[REDACTED]",
-                  "toolUsePromptTokenCount": "[REDACTED]",
-                  "candidatesTokenCount": "[REDACTED]",
-                  "totalTokenCount": "[REDACTED]",
-                  "thoughtsTokenCount": "[REDACTED]",
-                  "cachedContentTokenCount": "[REDACTED]",
-                  "promptTokensDetails": "[REDACTED]",
-                  "toolUsePromptTokensDetails": "[REDACTED]",
-                  "candidatesTokensDetails": "[REDACTED]"
+                  "promptTokenCount": 39,
+                  "toolUsePromptTokenCount": 0,
+                  "candidatesTokenCount": 2,
+                  "totalTokenCount": 72,
+                  "thoughtsTokenCount": 31,
+                  "cachedContentTokenCount": 0,
+                  "promptTokensDetails": [],
+                  "toolUsePromptTokensDetails": [],
+                  "candidatesTokensDetails": [
+                    {
+                      "modality": "TEXT",
+                      "tokenCount": 2
+                    }
+                  ]
                 }
               },
-              "prompt_tokens_details": "[REDACTED]",
-              "completion_tokens_details": "[REDACTED]",
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "text_tokens": 39,
+                "audio_tokens": 0,
+                "image_tokens": 0
+              },
+              "completion_tokens_details": {
+                "text_tokens": 2,
+                "audio_tokens": 0,
+                "image_tokens": 0,
+                "reasoning_tokens": 31
+              },
               "input_tokens": 0,
               "output_tokens": 0,
-              "input_tokens_details": "[REDACTED]",
-              "claude_cache_creation_5_m_tokens": "[REDACTED]",
-              "claude_cache_creation_1_h_tokens": "[REDACTED]"
+              "input_tokens_details": null,
+              "claude_cache_creation_5_m_tokens": 0,
+              "claude_cache_creation_1_h_tokens": 0
             },
             "stream_chunk_count": 4,
             "stream_error": null,
@@ -347,7 +447,7 @@
         },
         "evaluation_zh": "Token 用量基本可信: usage 字段完整,total = prompt + completion 自洽,长 prompt 增量合理。"
       },
-      "duration_ms": 52069,
+      "duration_ms": 47363,
       "error": null
     },
     {
@@ -367,20 +467,20 @@
     }
   ],
   "performance": {
-    "total_latency_ms": 52083,
-    "ttft_ms": 3595,
-    "tokens_per_second": "[REDACTED]",
+    "total_latency_ms": 47385,
+    "ttft_ms": 3641,
+    "tokens_per_second": null,
     "usage": {
       "input_tokens": 813,
-      "output_tokens": 793,
-      "cache_read_input_tokens": "[REDACTED]",
-      "cache_creation_input_tokens": "[REDACTED]",
+      "output_tokens": 834,
+      "cache_read_input_tokens": null,
+      "cache_creation_input_tokens": null,
       "server_tool_use": null
     },
     "request_count": 11,
     "backoff_events": 0
   },
-  "summary": "优秀",
+  "summary": "通过",
   "run_error": null,
   "self_reported_identity": null,
   "detected_non_anthropic_brands": []

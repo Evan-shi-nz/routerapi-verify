@@ -7,7 +7,7 @@
   "api_key_masked": "[REDACTED]",
   "target_model": "gpt-6.2-sol",
   "mode": "standard",
-  "timestamp": "2026-12-20T13:24:37.067115Z",
+  "timestamp": "2026-12-20T13:47:36.941009Z",
   "total_score": 100.0,
   "verdict": "passed",
   "results": [
@@ -26,12 +26,18 @@
           "completion_tokens": 5,
           "total_tokens": 19,
           "prompt_tokens": 14,
-          "prompt_tokens_details": "[REDACTED]",
-          "completion_tokens_details": "[REDACTED]"
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "cached_creation_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
         },
         "reasoning_budget_exhausted": false
       },
-      "duration_ms": 3209,
+      "duration_ms": 3197,
       "error": null
     },
     {
@@ -45,11 +51,15 @@
         "response_model": "gpt-6.2-sol",
         "model_match": true,
         "n_runs": 3,
-        "completion_tokens_seq": "[REDACTED]",
-        "stability_cv": 0.046,
+        "completion_tokens_seq": [
+          34,
+          37,
+          33
+        ],
+        "stability_cv": 0.049,
         "stability_label": "stable"
       },
-      "duration_ms": 15354,
+      "duration_ms": 14158,
       "error": null
     },
     {
@@ -65,7 +75,7 @@
             "pass": true
           },
           "id_prefix": {
-            "value": "call_cbaa71daf4404044b4a9d0158d157dbc",
+            "value": "call_d6031cd3665c46d68947828b2fe83a31",
             "pass": true
           },
           "type": {
@@ -86,7 +96,7 @@
         },
         "finish_reason": "tool_calls"
       },
-      "duration_ms": 7801,
+      "duration_ms": 5915,
       "error": null
     },
     {
@@ -107,7 +117,7 @@
         "evaluation_zh": "结构化输出正常: 返回内容是纯 JSON,且字段符合 schema。",
         "finish_reason": "stop"
       },
-      "duration_ms": 6712,
+      "duration_ms": 5762,
       "error": null
     },
     {
@@ -127,20 +137,32 @@
           "completion_tokens": 9,
           "total_tokens": 24,
           "prompt_tokens": 15,
-          "prompt_tokens_details": "[REDACTED]",
-          "completion_tokens_details": "[REDACTED]"
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "cached_creation_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
         },
         "stream_usage": {
           "completion_tokens": 9,
           "total_tokens": 24,
           "prompt_tokens": 15,
-          "prompt_tokens_details": "[REDACTED]",
-          "completion_tokens_details": "[REDACTED]"
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "cached_creation_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
         },
         "usage_match": true,
         "stream_chunk_count": 7
       },
-      "duration_ms": 13291,
+      "duration_ms": 13755,
       "error": null
     },
     {
@@ -157,22 +179,43 @@
               "completion_tokens": 5,
               "total_tokens": 16,
               "prompt_tokens": 11,
-              "prompt_tokens_details": "[REDACTED]",
-              "completion_tokens_details": "[REDACTED]"
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "cached_creation_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
             },
             "long_usage": {
               "completion_tokens": 5,
               "total_tokens": 100,
               "prompt_tokens": 95,
-              "prompt_tokens_details": "[REDACTED]",
-              "completion_tokens_details": "[REDACTED]"
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "cached_creation_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
             }
           },
           "usage_arithmetic": {
             "pass": true,
             "note": "total_tokens 应等于 prompt_tokens + completion_tokens"
           },
-          "prompt_token_delta": "[REDACTED]",
+          "prompt_token_delta": {
+            "short_prompt_tokens": 11,
+            "long_prompt_tokens": 95,
+            "delta": 84,
+            "expected_range": [
+              45,
+              130
+            ],
+            "pass": true
+          },
           "completion_tokens": {
             "short_completion_tokens": 5,
             "long_completion_tokens": 5,
@@ -185,15 +228,27 @@
               "completion_tokens": 5,
               "total_tokens": 16,
               "prompt_tokens": 11,
-              "prompt_tokens_details": "[REDACTED]",
-              "completion_tokens_details": "[REDACTED]"
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "cached_creation_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
             },
             "stream_usage": {
               "completion_tokens": 5,
               "total_tokens": 16,
               "prompt_tokens": 11,
-              "prompt_tokens_details": "[REDACTED]",
-              "completion_tokens_details": "[REDACTED]"
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "cached_creation_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
             },
             "stream_chunk_count": 3,
             "stream_error": null,
@@ -210,7 +265,7 @@
         "risk_level": "low",
         "evaluation_zh": "Token 数基本可信: usage 加法自洽,加长文本带来的 token 增量合理,流式和非流式统计也能对上。"
       },
-      "duration_ms": 16745,
+      "duration_ms": 16902,
       "error": null
     },
     {
@@ -234,7 +289,13 @@
             ],
             "system_fingerprint_present": false,
             "tool_call_id_prefixes": [],
-            "usage_keys": "[REDACTED]"
+            "usage_keys": [
+              "completion_tokens",
+              "completion_tokens_details",
+              "prompt_tokens",
+              "prompt_tokens_details",
+              "total_tokens"
+            ]
           },
           {
             "id_prefix": "chatcmpl-",
@@ -245,7 +306,13 @@
             ],
             "system_fingerprint_present": false,
             "tool_call_id_prefixes": [],
-            "usage_keys": "[REDACTED]"
+            "usage_keys": [
+              "completion_tokens",
+              "completion_tokens_details",
+              "prompt_tokens",
+              "prompt_tokens_details",
+              "total_tokens"
+            ]
           },
           {
             "id_prefix": "chatcmpl-",
@@ -256,7 +323,13 @@
             ],
             "system_fingerprint_present": false,
             "tool_call_id_prefixes": [],
-            "usage_keys": "[REDACTED]"
+            "usage_keys": [
+              "completion_tokens",
+              "completion_tokens_details",
+              "prompt_tokens",
+              "prompt_tokens_details",
+              "total_tokens"
+            ]
           },
           {
             "id_prefix": "chatcmpl-",
@@ -269,7 +342,13 @@
             "tool_call_id_prefixes": [
               "call_"
             ],
-            "usage_keys": "[REDACTED]"
+            "usage_keys": [
+              "completion_tokens",
+              "completion_tokens_details",
+              "prompt_tokens",
+              "prompt_tokens_details",
+              "total_tokens"
+            ]
           },
           {
             "id_prefix": "chatcmpl-",
@@ -280,7 +359,13 @@
             ],
             "system_fingerprint_present": false,
             "tool_call_id_prefixes": [],
-            "usage_keys": "[REDACTED]"
+            "usage_keys": [
+              "completion_tokens",
+              "completion_tokens_details",
+              "prompt_tokens",
+              "prompt_tokens_details",
+              "total_tokens"
+            ]
           },
           {
             "id_prefix": "chatcmpl-",
@@ -291,7 +376,13 @@
             ],
             "system_fingerprint_present": false,
             "tool_call_id_prefixes": [],
-            "usage_keys": "[REDACTED]"
+            "usage_keys": [
+              "completion_tokens",
+              "completion_tokens_details",
+              "prompt_tokens",
+              "prompt_tokens_details",
+              "total_tokens"
+            ]
           },
           {
             "id_prefix": "chatcmpl-",
@@ -302,7 +393,13 @@
             ],
             "system_fingerprint_present": false,
             "tool_call_id_prefixes": [],
-            "usage_keys": "[REDACTED]"
+            "usage_keys": [
+              "completion_tokens",
+              "completion_tokens_details",
+              "prompt_tokens",
+              "prompt_tokens_details",
+              "total_tokens"
+            ]
           },
           {
             "id_prefix": "chatcmpl-",
@@ -313,7 +410,13 @@
             ],
             "system_fingerprint_present": false,
             "tool_call_id_prefixes": [],
-            "usage_keys": "[REDACTED]"
+            "usage_keys": [
+              "completion_tokens",
+              "completion_tokens_details",
+              "prompt_tokens",
+              "prompt_tokens_details",
+              "total_tokens"
+            ]
           },
           {
             "id_prefix": "chatcmpl-",
@@ -324,7 +427,13 @@
             ],
             "system_fingerprint_present": false,
             "tool_call_id_prefixes": [],
-            "usage_keys": "[REDACTED]"
+            "usage_keys": [
+              "completion_tokens",
+              "completion_tokens_details",
+              "prompt_tokens",
+              "prompt_tokens_details",
+              "total_tokens"
+            ]
           }
         ]
       },
@@ -345,14 +454,14 @@
     }
   ],
   "performance": {
-    "total_latency_ms": 16759,
-    "ttft_ms": 2076,
-    "tokens_per_second": "[REDACTED]",
+    "total_latency_ms": 16925,
+    "ttft_ms": 3139,
+    "tokens_per_second": null,
     "usage": {
       "input_tokens": 345,
-      "output_tokens": 178,
-      "cache_read_input_tokens": "[REDACTED]",
-      "cache_creation_input_tokens": "[REDACTED]",
+      "output_tokens": 189,
+      "cache_read_input_tokens": null,
+      "cache_creation_input_tokens": null,
       "server_tool_use": null
     },
     "request_count": 11,
