@@ -7,7 +7,7 @@
   "api_key_masked": "[REDACTED]",
   "target_model": "gpt-6.2-sol",
   "mode": "standard",
-  "timestamp": "2026-12-20T13:59:52.937277Z",
+  "timestamp": "2026-12-20T14:14:41.755156Z",
   "total_score": 100.0,
   "verdict": "passed",
   "results": [
@@ -37,7 +37,7 @@
         },
         "reasoning_budget_exhausted": false
       },
-      "duration_ms": 3182,
+      "duration_ms": 3465,
       "error": null
     },
     {
@@ -52,14 +52,14 @@
         "model_match": true,
         "n_runs": 3,
         "completion_tokens_seq": [
-          36,
           33,
-          34
+          33,
+          32
         ],
-        "stability_cv": 0.036,
+        "stability_cv": 0.014,
         "stability_label": "stable"
       },
-      "duration_ms": 15767,
+      "duration_ms": 47847,
       "error": null
     },
     {
@@ -75,7 +75,7 @@
             "pass": true
           },
           "id_prefix": {
-            "value": "call_554bb0deef14401297304009e2830cb3",
+            "value": "call_4c1a3b9ccc2740b0abe0ce5c2c3139ed",
             "pass": true
           },
           "type": {
@@ -96,7 +96,7 @@
         },
         "finish_reason": "tool_calls"
       },
-      "duration_ms": 6291,
+      "duration_ms": 6235,
       "error": null
     },
     {
@@ -117,7 +117,7 @@
         "evaluation_zh": "结构化输出正常: 返回内容是纯 JSON,且字段符合 schema。",
         "finish_reason": "stop"
       },
-      "duration_ms": 6746,
+      "duration_ms": 8053,
       "error": null
     },
     {
@@ -162,7 +162,7 @@
         "usage_match": true,
         "stream_chunk_count": 7
       },
-      "duration_ms": 13279,
+      "duration_ms": 12790,
       "error": null
     },
     {
@@ -265,7 +265,7 @@
         "risk_level": "low",
         "evaluation_zh": "Token 数基本可信: usage 加法自洽,加长文本带来的 token 增量合理,流式和非流式统计也能对上。"
       },
-      "duration_ms": 16673,
+      "duration_ms": 50991,
       "error": null
     },
     {
@@ -454,18 +454,18 @@
     }
   ],
   "performance": {
-    "total_latency_ms": 16690,
-    "ttft_ms": 2149,
+    "total_latency_ms": 51013,
+    "ttft_ms": 2074,
     "tokens_per_second": null,
     "usage": {
       "input_tokens": 345,
-      "output_tokens": 188,
+      "output_tokens": 183,
       "cache_read_input_tokens": null,
       "cache_creation_input_tokens": null,
       "server_tool_use": null
     },
-    "request_count": 11,
-    "backoff_events": 0
+    "request_count": 13,
+    "backoff_events": 2
   },
   "summary": "优秀",
   "run_error": null,
