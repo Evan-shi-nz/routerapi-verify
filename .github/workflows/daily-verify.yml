@@ -1,0 +1,112 @@
+name: Daily Model Authenticity Verification (Veridrop)
+
+on:
+  schedule:
+    # 01:00 UTC = 09:00 UTC+8 (Beijing Time) daily
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-model-verify
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Run Open-Source Veridrop Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE_URL: https://routerapi.net/v1
+      SITE_DOMAIN: routerapi.net
+    steps:
+      - name: Checkout verification archive
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install unmodified upstream Veridrop
+        run: |
+          python -m pip install --upgrade pip
+          pip install "git+https://github.com/canarybyte/veridrop.git"
+          relay-detector --help >/dev/null
+
+      - name: Verify GPT 6.2 (gpt-6.2-sol · OpenAI protocol)
+        id: verify_gpt
+        env:
+          API_KEY: ${{ secrets.ROUTERAPI_GPT_KEY }}
+        run: |
+          mkdir -p /tmp/veridrop-out
+          if [ -z "$API_KEY" ]; then
+            echo "::error::Missing secret ROUTERAPI_GPT_KEY"
+            exit 1
+          fi
+          set +e
+          relay-detector detect \
+            --protocol openai \
+            --base-url "$BASE_URL" \
+            --api-key "$API_KEY" \
+            --model "gpt-6.2-sol" \
+            --mode standard \
+            --max-concurrent 2 \
+            -o /tmp/veridrop-out/gpt-6.2.json
+          RC=$?
+          set -e
+          echo "exit_code=$RC" >> "$GITHUB_OUTPUT"
+          test -s /tmp/veridrop-out/gpt-6.2.json
+
+      - name: Verify Gemini 4 (gemini-4-neon · Gemini compat protocol)
+        id: verify_gemini
+        env:
+          API_KEY: ${{ secrets.ROUTERAPI_GEMINI_KEY }}
+        run: |
+          mkdir -p /tmp/veridrop-out
+          if [ -z "$API_KEY" ]; then
+            echo "::error::Missing secret ROUTERAPI_GEMINI_KEY"
+            exit 1
+          fi
+          set +e
+          relay-detector detect \
+            --protocol gemini \
+            --base-url "$BASE_URL" \
+            --api-key "$API_KEY" \
+            --model "gemini-4-neon" \
+            --mode standard \
+            --max-concurrent 1 \
+            -o /tmp/veridrop-out/gemini-4.json
+          RC=$?
+          set -e
+          echo "exit_code=$RC" >> "$GITHUB_OUTPUT"
+          test -s /tmp/veridrop-out/gemini-4.json
+
+      - name: Merge public snapshot & preserve HvoyaI history
+        run: |
+          RUN_URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          REPO_ACTIONS_URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions"
+          python3 scripts/build_snapshot.py \
+            --existing hvoyai-reports.json \
+            --output hvoyai-reports.json \
+            --reports-dir reports \
+            --gpt-json /tmp/veridrop-out/gpt-6.2.json \
+            --gemini-json /tmp/veridrop-out/gemini-4.json \
+            --run-url "$RUN_URL" \
+            --actions-repo-url "$REPO_ACTIONS_URL" \
+            --summary-md "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit & publish daily public verification snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hvoyai-reports.json reports/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          DATE_CST=$(TZ=Asia/Shanghai date +%Y-%m-%d)
+          git commit -m "chore(verify): daily Veridrop audit ${DATE_CST} (#${GITHUB_RUN_NUMBER})"
+          git push
