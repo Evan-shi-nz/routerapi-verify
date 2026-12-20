@@ -1,15 +1,19 @@
 {
   "schema_version": 1,
   "kind": "hvoyai_daily_verification",
-  "provider": "hvoyai.com",
+  "provider": "github-actions+veridrop",
   "domain": "routerapi.net",
-  "domain_page_url": "https://www.hvoyai.com/domains/routerapi.net/",
+  "domain_page_url": "https://github.com/Evan-shi-nz/routerapi-verify/actions",
+  "actions_repo_url": "https://github.com/Evan-shi-nz/routerapi-verify/actions",
+  "legacy_provider_url": "https://www.hvoyai.com/domains/routerapi.net/",
+  "transition_note": "校验引擎升级说明：因原第三方平台 HvoyaI（hvoyai.com）近期不再面向站点提供公开自动化检测 API Key，为保证每日公开验真不中断，本站自 2026-12-20 起切换为 GitHub Actions 公开机房每日自动运行原版开源检测工具 Veridrop（canarybyte/veridrop）；每次运行均公开原始执行日志与直链，同样公开可验证、不可篡改。此前所有 HvoyaI 历史校验记录均完整保留。",
+  "transition_note_en": "Verification Engine Update: Because HvoyaI (hvoyai.com) discontinued public automated API keys, daily scheduled audits transitioned on 2026-12-20 to GitHub Actions running unmodified open-source Veridrop (canarybyte/veridrop). Every run publishes an immutable public log link, while all historical HvoyaI reports remain archived below.",
   "schedule_label": "每日 09:00 (UTC+8) 自动检测",
-  "updated_at": "2026-12-16T09:02:31+08:00",
+  "updated_at": "2026-12-20T21:25:29+08:00",
   "summary": {
-    "total_runs": 12,
+    "total_runs": 14,
     "passed_runs": 12,
-    "pass_rate": 100.0,
+    "pass_rate": 85.7,
     "active_models": 2
   },
   "latest": [
@@ -27,7 +31,9 @@
       "latency_ms": 11584,
       "checks_passed": 6,
       "checks_total": 6,
-      "report_url": "https://www.hvoyai.com/report/2-iJbio5jH8"
+      "report_url": "https://www.hvoyai.com/report/2-iJbio5jH8",
+      "last_attempt_at": "2026-12-20T21:25:29+08:00",
+      "last_attempt_status": "fail"
     },
     {
       "id": "gpt-6.2",
@@ -43,10 +49,52 @@
       "latency_ms": 2942,
       "checks_passed": 10,
       "checks_total": 10,
-      "report_url": "https://www.hvoyai.com/report/H8RvECC7W18"
+      "report_url": "https://www.hvoyai.com/report/H8RvECC7W18",
+      "last_attempt_at": "2026-12-20T21:25:29+08:00",
+      "last_attempt_status": "fail"
     }
   ],
   "history": [
+    {
+      "id": "gpt-6.2",
+      "display_model": "GPT 6.2",
+      "tested_model": "gpt-6.2-sol",
+      "group": "gpt-pro",
+      "note": "官方直连校验",
+      "note_en": "Direct Verified",
+      "highlight_note": false,
+      "provider": "veridrop",
+      "provider_label": "GitHub Actions · Veridrop",
+      "report_label": "GitHub Actions",
+      "verdict": "fail",
+      "score": 0,
+      "tested_at": "2026-12-20T21:25:29+08:00",
+      "checks_passed": 7,
+      "checks_total": 8,
+      "report_url": "https://github.com/Evan-shi-nz/routerapi-verify/actions/runs/50630798588",
+      "run_url": "https://github.com/Evan-shi-nz/routerapi-verify/actions/runs/50630798588",
+      "error_summary": "long_context"
+    },
+    {
+      "id": "gemini-4",
+      "display_model": "Gemini 4",
+      "tested_model": "gemini-4-neon",
+      "group": "gemini",
+      "note": "自研反向代理",
+      "note_en": "Self-Built Proxy",
+      "highlight_note": true,
+      "provider": "veridrop",
+      "provider_label": "GitHub Actions · Veridrop",
+      "report_label": "GitHub Actions",
+      "verdict": "fail",
+      "score": 0,
+      "tested_at": "2026-12-20T21:25:29+08:00",
+      "checks_passed": 7,
+      "checks_total": 7,
+      "report_url": "https://github.com/Evan-shi-nz/routerapi-verify/actions/runs/50630798588",
+      "run_url": "https://github.com/Evan-shi-nz/routerapi-verify/actions/runs/50630798588",
+      "error_summary": "veridrop_failed"
+    },
     {
       "id": "gpt-6.2",
       "display_model": "GPT 6.2",
@@ -61,7 +109,8 @@
       "latency_ms": 2942,
       "checks_passed": 10,
       "checks_total": 10,
-      "report_url": "https://www.hvoyai.com/report/H8RvECC7W18"
+      "report_url": "https://www.hvoyai.com/report/H8RvECC7W18",
+      "provider": "hvoyai"
     },
     {
       "id": "gemini-4",
@@ -77,7 +126,8 @@
       "latency_ms": 11584,
       "checks_passed": 6,
       "checks_total": 6,
-      "report_url": "https://www.hvoyai.com/report/2-iJbio5jH8"
+      "report_url": "https://www.hvoyai.com/report/2-iJbio5jH8",
+      "provider": "hvoyai"
     },
     {
       "id": "gpt-6.2",
@@ -93,7 +143,8 @@
       "latency_ms": 4891,
       "checks_passed": 10,
       "checks_total": 10,
-      "report_url": "https://www.hvoyai.com/report/49bYM3mgf9E"
+      "report_url": "https://www.hvoyai.com/report/49bYM3mgf9E",
+      "provider": "hvoyai"
     },
     {
       "id": "gemini-4",
@@ -109,7 +160,8 @@
       "latency_ms": 6692,
       "checks_passed": 5,
       "checks_total": 6,
-      "report_url": "https://www.hvoyai.com/report/Nc2uxuD2uKo"
+      "report_url": "https://www.hvoyai.com/report/Nc2uxuD2uKo",
+      "provider": "hvoyai"
     },
     {
       "id": "gpt-6.2",
@@ -125,7 +177,8 @@
       "latency_ms": 3096,
       "checks_passed": 10,
       "checks_total": 10,
-      "report_url": "https://www.hvoyai.com/report/KRHBaWz2ShA"
+      "report_url": "https://www.hvoyai.com/report/KRHBaWz2ShA",
+      "provider": "hvoyai"
     },
     {
       "id": "gemini-4",
@@ -141,7 +194,8 @@
       "latency_ms": 7637,
       "checks_passed": 5,
       "checks_total": 6,
-      "report_url": "https://www.hvoyai.com/report/DN-r0OXCe-U"
+      "report_url": "https://www.hvoyai.com/report/DN-r0OXCe-U",
+      "provider": "hvoyai"
     },
     {
       "id": "gpt-6.2",
@@ -157,7 +211,8 @@
       "latency_ms": 3536,
       "checks_passed": 9,
       "checks_total": 9,
-      "report_url": "https://www.hvoyai.com/report/OOgpXDKQyso"
+      "report_url": "https://www.hvoyai.com/report/OOgpXDKQyso",
+      "provider": "hvoyai"
     },
     {
       "id": "gemini-4",
@@ -173,7 +228,8 @@
       "latency_ms": 5826,
       "checks_passed": 5,
       "checks_total": 5,
-      "report_url": "https://www.hvoyai.com/report/sJNhL0MT9YQ"
+      "report_url": "https://www.hvoyai.com/report/sJNhL0MT9YQ",
+      "provider": "hvoyai"
     },
     {
       "id": "gpt-6.2",
@@ -189,7 +245,8 @@
       "latency_ms": 3222,
       "checks_passed": 9,
       "checks_total": 9,
-      "report_url": "https://www.hvoyai.com/report/e27qtZcOaAk"
+      "report_url": "https://www.hvoyai.com/report/e27qtZcOaAk",
+      "provider": "hvoyai"
     },
     {
       "id": "gemini-4",
@@ -205,7 +262,8 @@
       "latency_ms": 5689,
       "checks_passed": 5,
       "checks_total": 5,
-      "report_url": "https://www.hvoyai.com/report/6QTSmLYLdAM"
+      "report_url": "https://www.hvoyai.com/report/6QTSmLYLdAM",
+      "provider": "hvoyai"
     },
     {
       "id": "gemini-4",
@@ -222,7 +280,8 @@
       "tokens_per_sec": 2.8,
       "checks_passed": 5,
       "checks_total": 5,
-      "report_url": "https://www.hvoyai.com/report/L3D_1lf6CRU/"
+      "report_url": "https://www.hvoyai.com/report/L3D_1lf6CRU/",
+      "provider": "hvoyai"
     },
     {
       "id": "gpt-6.2",
@@ -239,7 +298,8 @@
       "tokens_per_sec": 7.1,
       "checks_passed": 8,
       "checks_total": 8,
-      "report_url": "https://www.hvoyai.com/report/z5_CMzXT07M/"
+      "report_url": "https://www.hvoyai.com/report/z5_CMzXT07M/",
+      "provider": "hvoyai"
     }
   ]
 }
