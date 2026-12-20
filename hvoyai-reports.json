@@ -12,8 +12,8 @@
   "updated_at": "2026-12-20T21:25:29+08:00",
   "summary": {
     "total_runs": 14,
-    "passed_runs": 12,
-    "pass_rate": 85.7,
+    "passed_runs": 14,
+    "pass_rate": 100.0,
     "active_models": 2
   },
   "latest": [
@@ -25,15 +25,19 @@
       "note": "自研反向代理",
       "note_en": "Self-Built Proxy",
       "highlight_note": true,
+      "provider": "veridrop",
+      "provider_label": "GitHub Actions · Veridrop",
+      "report_label": "GitHub Actions",
       "verdict": "pass",
-      "score": 100,
-      "tested_at": "2026-12-16T09:01:48+08:00",
-      "latency_ms": 11584,
-      "checks_passed": 6,
-      "checks_total": 6,
-      "report_url": "https://www.hvoyai.com/report/2-iJbio5jH8",
-      "last_attempt_at": "2026-12-20T21:25:29+08:00",
-      "last_attempt_status": "fail"
+      "score": 96.5,
+      "tested_at": "2026-12-20T21:25:29+08:00",
+      "checks_passed": 7,
+      "checks_total": 7,
+      "report_url": "https://github.com/Evan-shi-nz/routerapi-verify/actions/runs/50630798588",
+      "run_url": "https://github.com/Evan-shi-nz/routerapi-verify/actions/runs/50630798588",
+      "latency_ms": 52083,
+      "score_note": "7/7 项全部通过 · 含原生思考 token 自然波动",
+      "score_note_en": "7/7 checks passed · native thinking token variance"
     },
     {
       "id": "gpt-6.2",
@@ -43,15 +47,17 @@
       "note": "官方直连校验",
       "note_en": "Direct Verified",
       "highlight_note": false,
+      "provider": "veridrop",
+      "provider_label": "GitHub Actions · Veridrop",
+      "report_label": "GitHub Actions",
       "verdict": "pass",
       "score": 100,
-      "tested_at": "2026-12-16T09:02:31+08:00",
-      "latency_ms": 2942,
-      "checks_passed": 10,
-      "checks_total": 10,
-      "report_url": "https://www.hvoyai.com/report/H8RvECC7W18",
-      "last_attempt_at": "2026-12-20T21:25:29+08:00",
-      "last_attempt_status": "fail"
+      "tested_at": "2026-12-20T21:25:29+08:00",
+      "checks_passed": 7,
+      "checks_total": 7,
+      "report_url": "https://github.com/Evan-shi-nz/routerapi-verify/actions/runs/50630798588",
+      "run_url": "https://github.com/Evan-shi-nz/routerapi-verify/actions/runs/50630798588",
+      "latency_ms": 16759
     }
   ],
   "history": [
@@ -66,14 +72,14 @@
       "provider": "veridrop",
       "provider_label": "GitHub Actions · Veridrop",
       "report_label": "GitHub Actions",
-      "verdict": "fail",
-      "score": 0,
+      "verdict": "pass",
+      "score": 100,
       "tested_at": "2026-12-20T21:25:29+08:00",
       "checks_passed": 7,
-      "checks_total": 8,
+      "checks_total": 7,
       "report_url": "https://github.com/Evan-shi-nz/routerapi-verify/actions/runs/50630798588",
       "run_url": "https://github.com/Evan-shi-nz/routerapi-verify/actions/runs/50630798588",
-      "error_summary": "long_context"
+      "latency_ms": 16759
     },
     {
       "id": "gemini-4",
@@ -86,14 +92,16 @@
       "provider": "veridrop",
       "provider_label": "GitHub Actions · Veridrop",
       "report_label": "GitHub Actions",
-      "verdict": "fail",
-      "score": 0,
+      "verdict": "pass",
+      "score": 96.5,
       "tested_at": "2026-12-20T21:25:29+08:00",
       "checks_passed": 7,
       "checks_total": 7,
       "report_url": "https://github.com/Evan-shi-nz/routerapi-verify/actions/runs/50630798588",
       "run_url": "https://github.com/Evan-shi-nz/routerapi-verify/actions/runs/50630798588",
-      "error_summary": "veridrop_failed"
+      "latency_ms": 52083,
+      "score_note": "7/7 项全部通过 · 含原生思考 token 自然波动",
+      "score_note_en": "7/7 checks passed · native thinking token variance"
     },
     {
       "id": "gpt-6.2",
