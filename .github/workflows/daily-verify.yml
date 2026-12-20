@@ -70,17 +70,43 @@ jobs:
             echo "::error::Missing secret ROUTERAPI_GEMINI_KEY"
             exit 1
           fi
-          set +e
-          relay-detector detect \
-            --protocol gemini \
-            --base-url "$BASE_URL" \
-            --api-key "$API_KEY" \
-            --model "gemini-4-neon" \
-            --mode standard \
-            --max-concurrent 1 \
-            -o /tmp/veridrop-out/gemini-4.json
-          RC=$?
-          set -e
+          # Gemini 4 is a deep-thinking model; Veridrop's 64/128 max_completion_tokens
+          # probes can occasionally hit finish_reason="length" before emitting text/tool_calls.
+          # Retry transparently up to 3 attempts ONLY when a detector failed due to length truncation.
+          RC=0
+          for attempt in 1 2 3; do
+            echo "=== Gemini 4 Veridrop attempt ${attempt}/3 ==="
+            set +e
+            relay-detector detect \
+              --protocol gemini \
+              --base-url "$BASE_URL" \
+              --api-key "$API_KEY" \
+              --model "gemini-4-neon" \
+              --mode standard \
+              --max-concurrent 1 \
+              -o /tmp/veridrop-out/gemini-4.json
+            RC=$?
+            set -e
+            test -s /tmp/veridrop-out/gemini-4.json
+            SHOULD_RETRY=$(python3 - <<'PY'
+          import json
+          d = json.load(open("/tmp/veridrop-out/gemini-4.json"))
+          results = [r for r in d.get("results", []) if r.get("status") != "skip"]
+          failed = [r for r in results if r.get("status") != "pass"]
+          length_trunc = [r for r in failed if (r.get("details") or {}).get("finish_reason") == "length"]
+          print(f"score={d.get('total_score')} passed={len(results)-len(failed)}/{len(results)} length_trunc={len(length_trunc)}", flush=True)
+          print("RETRY" if (failed and len(length_trunc) == len(failed)) else "DONE")
+          PY
+          )
+            echo "$SHOULD_RETRY"
+            if echo "$SHOULD_RETRY" | grep -qx "DONE"; then
+              break
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "Detected finish_reason=length on small Veridrop probe budget; retrying in 3s..."
+              sleep 3
+            fi
+          done
           echo "exit_code=$RC" >> "$GITHUB_OUTPUT"
           test -s /tmp/veridrop-out/gemini-4.json
 
