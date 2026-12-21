@@ -1,0 +1,117 @@
+{
+  "protocol": "openai",
+  "tier": "behavioral",
+  "tier_title": "行为/协议级验证",
+  "tier_message": "本检测无法可靠区分高配模型真品与低配模型伪装。我们检测的是中转站接口是否符合 OpenAI Chat Completions 协议规范、能力是否完整、usage 字段是否符合官方响应形状。",
+  "base_url": "https://routerapi.net/v1",
+  "api_key_masked": "[REDACTED]",
+  "target_model": "gpt-6.2-sol",
+  "mode": "standard",
+  "timestamp": "2026-12-21T06:43:19.565978Z",
+  "total_score": 0.0,
+  "verdict": "failed",
+  "results": [
+    {
+      "name": "basic_request",
+      "display_name": "基础请求",
+      "status": "error",
+      "score": 0.0,
+      "weight": 15.0,
+      "details": {},
+      "duration_ms": 716,
+      "error": "HTTP 403: {\"error\":{\"message\":\"Insufficient user quota, remaining quota: ＄0.000000 (request id: 202612210643175497573858268d9d6IiW8eAEG)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}"
+    },
+    {
+      "name": "model_consistency",
+      "display_name": "模型一致性",
+      "status": "error",
+      "score": 0.0,
+      "weight": 15.0,
+      "details": {},
+      "duration_ms": 710,
+      "error": "HTTP 403: {\"error\":{\"message\":\"Insufficient user quota, remaining quota: ＄0.000000 (request id: 202612210643175514691788268d9d6FT99Kl7B)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}"
+    },
+    {
+      "name": "function_calling",
+      "display_name": "函数调用",
+      "status": "error",
+      "score": 0.0,
+      "weight": 15.0,
+      "details": {},
+      "duration_ms": 1291,
+      "error": "HTTP 403: {\"error\":{\"message\":\"Insufficient user quota, remaining quota: ＄0.000000 (request id: 202612210643181539246378268d9d6ts1IhDJ8)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}"
+    },
+    {
+      "name": "structured_output",
+      "display_name": "结构化输出",
+      "status": "error",
+      "score": 0.0,
+      "weight": 15.0,
+      "details": {},
+      "duration_ms": 1388,
+      "error": "HTTP 403: {\"error\":{\"message\":\"Insufficient user quota, remaining quota: ＄0.000000 (request id: 202612210643182430862398268d9d6nhhEDg7A)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}"
+    },
+    {
+      "name": "integrity",
+      "display_name": "流式一致性",
+      "status": "error",
+      "score": 0.0,
+      "weight": 15.0,
+      "details": {},
+      "duration_ms": 1940,
+      "error": "HTTP 403: {\"error\":{\"message\":\"Insufficient user quota, remaining quota: ＄0.000000 (request id: 202612210643187933560768268d9d6UswAbLtY)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}"
+    },
+    {
+      "name": "token_billing",
+      "display_name": "Token 计费",
+      "status": "error",
+      "score": 0.0,
+      "weight": 10.0,
+      "details": {},
+      "duration_ms": 1973,
+      "error": "HTTP 403: {\"error\":{\"message\":\"Insufficient user quota, remaining quota: ＄0.000000 (request id: 202612210643188288210998268d9d6NSTD9tJw)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}"
+    },
+    {
+      "name": "protocol",
+      "display_name": "协议规范性",
+      "status": "skip",
+      "score": 0.0,
+      "weight": 15.0,
+      "details": {
+        "skip_reason": "no-observations"
+      },
+      "duration_ms": null,
+      "error": null
+    },
+    {
+      "name": "long_context",
+      "display_name": "长上下文真实性",
+      "status": "skip",
+      "score": 0.0,
+      "weight": 15.0,
+      "details": {
+        "skip_reason": "mode-excluded"
+      },
+      "duration_ms": null,
+      "error": null
+    }
+  ],
+  "performance": {
+    "total_latency_ms": 1991,
+    "ttft_ms": null,
+    "tokens_per_second": null,
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_read_input_tokens": null,
+      "cache_creation_input_tokens": null,
+      "server_tool_use": null
+    },
+    "request_count": 7,
+    "backoff_events": 0
+  },
+  "summary": "未达标",
+  "run_error": null,
+  "self_reported_identity": null,
+  "detected_non_anthropic_brands": []
+}
