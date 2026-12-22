@@ -298,6 +298,38 @@ def write_summary_md(path: str, records: list[dict[str, Any]], run_url: str) -> 
         f.write("\n".join(lines) + "\n")
 
 
+def is_patrol_auth_or_quota_error(raw: dict[str, Any]) -> str | None:
+    """Return error reason if every active detector failed solely due to patrol account quota/auth (HTTP 401/403)."""
+    raw_detectors = raw.get("detectors") or raw.get("results") or []
+    active = [
+        d for d in raw_detectors
+        if isinstance(d, dict) and str(d.get("status", "")).lower() != "skip"
+    ]
+    if not active:
+        return None
+    if any(str(d.get("status", "")).lower() == "pass" for d in active):
+        return None
+    err_markers = (
+        "insufficient_user_quota",
+        "insufficient user quota",
+        "http 403",
+        "http 401",
+        "invalid_api_key",
+    )
+    matched = 0
+    first_err = ""
+    for d in active:
+        err = str(d.get("error") or "")
+        err_l = err.lower()
+        if str(d.get("status", "")).lower() == "error" and any(m in err_l for m in err_markers):
+            matched += 1
+            if not first_err:
+                first_err = redact_text(err[:200])
+    if matched == len(active):
+        return first_err or "patrol_auth_or_quota_error"
+    return None
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build RouterAPI verification snapshot from Veridrop JSON reports.")
     parser.add_argument("--existing", required=True, help="Existing hvoyai-reports.json path")
@@ -350,11 +382,21 @@ def main() -> int:
         ),
     ]
 
+    raw_items: list[tuple[dict[str, Any], str, str, str, str, str, str, bool]] = []
     for json_path, rid, display, tested, group, note, note_en, hi in specs:
         if not json_path or not os.path.exists(json_path):
             continue
         with open(json_path, "r", encoding="utf-8") as f:
             raw = json.load(f)
+        patrol_err = is_patrol_auth_or_quota_error(raw)
+        if patrol_err is not None:
+            raise SystemExit(
+                f"[ABORT] Patrol account auth/quota error for {display} ({tested}): {patrol_err}. "
+                "Refusing to publish a misleading 0% model authenticity report; check patrol account quota/key."
+            )
+        raw_items.append((raw, rid, display, tested, group, note, note_en, hi))
+
+    for raw, rid, display, tested, group, note, note_en, hi in raw_items:
         if args.reports_dir:
             day_dir = os.path.join(args.reports_dir, date_slug)
             os.makedirs(day_dir, exist_ok=True)
