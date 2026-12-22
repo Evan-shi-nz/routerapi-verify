@@ -7,98 +7,498 @@
   "api_key_masked": "[REDACTED]",
   "target_model": "gemini-4-neon",
   "mode": "standard",
-  "timestamp": "2026-12-22T07:14:18.013673Z",
-  "total_score": 0.0,
-  "verdict": "failed",
+  "timestamp": "2026-12-22T10:49:22.078230Z",
+  "total_score": 96.5,
+  "verdict": "passed",
   "results": [
     {
       "name": "basic_request",
       "display_name": "基础请求",
-      "status": "error",
-      "score": 0.0,
+      "status": "pass",
+      "score": 100.0,
       "weight": 15.0,
-      "details": {},
-      "duration_ms": 641,
-      "error": "HTTP 403: {\"error\":{\"message\":\"Insufficient user quota, remaining quota: ＄0.000000 (request id: 202612220714152504462278268d9d68R8TL8hk)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}"
+      "details": {
+        "response_text": "pong",
+        "object": "chat.completion",
+        "model": "gemini-4-neon-high",
+        "id": "chatcmpl-202612221048334585467698268d9d6Gqf0Mgez",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 39,
+          "completion_tokens": 28,
+          "total_tokens": 67,
+          "billing_usage": {
+            "source": "gemini_chat",
+            "semantic": "gemini",
+            "gemini_usage_metadata": {
+              "promptTokenCount": 39,
+              "toolUsePromptTokenCount": 0,
+              "candidatesTokenCount": 2,
+              "totalTokenCount": 67,
+              "thoughtsTokenCount": 26,
+              "cachedContentTokenCount": 0,
+              "promptTokensDetails": [],
+              "toolUsePromptTokensDetails": [],
+              "candidatesTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 2
+                }
+              ]
+            }
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 39,
+            "audio_tokens": 0,
+            "image_tokens": 0
+          },
+          "completion_tokens_details": {
+            "text_tokens": 2,
+            "audio_tokens": 0,
+            "image_tokens": 0,
+            "reasoning_tokens": 26
+          },
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "input_tokens_details": null,
+          "claude_cache_creation_5_m_tokens": 0,
+          "claude_cache_creation_1_h_tokens": 0
+        }
+      },
+      "duration_ms": 4088,
+      "error": null
     },
     {
       "name": "model_info",
       "display_name": "模型响应形状",
-      "status": "error",
-      "score": 0.0,
+      "status": "pass",
+      "score": 100.0,
       "weight": 15.0,
-      "details": {},
-      "duration_ms": 1235,
-      "error": "HTTP 403: {\"error\":{\"message\":\"Insufficient user quota, remaining quota: ＄0.000000 (request id: 202612220714158645279308268d9d6SOhhRl3R)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}"
+      "details": {
+        "request_model": "gemini-4-neon",
+        "response_model": "gemini-4-neon-high",
+        "model_match": true,
+        "response_id": "chatcmpl-202612221048374534532738268d9d6ATJuphye",
+        "response_object": "chat.completion",
+        "n_runs": 3,
+        "completion_tokens_seq": [
+          60,
+          60,
+          60
+        ],
+        "stability_cv": 0.0,
+        "stability_label": "stable"
+      },
+      "duration_ms": 45156,
+      "error": null
     },
     {
       "name": "function_calling",
       "display_name": "函数调用",
-      "status": "error",
-      "score": 0.0,
+      "status": "pass",
+      "score": 100.0,
       "weight": 15.0,
-      "details": {},
-      "duration_ms": 1846,
-      "error": "HTTP 403: {\"error\":{\"message\":\"Insufficient user quota, remaining quota: ＄0.000000 (request id: 202612220714164593959738268d9d6H8tQVHo6)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}"
+      "details": {
+        "sub_checks": {
+          "has_tool_call": {
+            "value": true,
+            "pass": true
+          },
+          "id_prefix": {
+            "value": "call_3420404549718548918",
+            "pass": true
+          },
+          "type": {
+            "value": "function",
+            "pass": true
+          },
+          "name": {
+            "value": "get_current_weather",
+            "pass": true
+          },
+          "arguments_json": {
+            "value": {
+              "city": "Boston, MA",
+              "unit": "celsius"
+            },
+            "pass": true
+          }
+        },
+        "finish_reason": "tool_calls",
+        "evaluation_zh": "函数调用正常: 返回的 tool_calls 字段、call_ ID、function name 和 arguments JSON 都符合 OpenAI 规范。"
+      },
+      "duration_ms": 12307,
+      "error": null
     },
     {
       "name": "structured_output",
       "display_name": "结构化输出",
-      "status": "error",
-      "score": 0.0,
+      "status": "pass",
+      "score": 100.0,
       "weight": 15.0,
-      "details": {},
-      "duration_ms": 2479,
-      "error": "HTTP 403: {\"error\":{\"message\":\"Insufficient user quota, remaining quota: ＄0.000000 (request id: 202612220714171093297038268d9d6KzkVmh3X)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}"
+      "details": {
+        "response_text": "{\"ok\":true,\"nonce\":\"gemini-detector\"}",
+        "parsed": {
+          "ok": true,
+          "nonce": "gemini-detector"
+        },
+        "json_parse": true,
+        "schema_match": true,
+        "markdown_json_seen": false,
+        "finish_reason": "stop",
+        "evaluation_zh": "结构化输出正常: 返回内容是纯 JSON 且符合 schema。"
+      },
+      "duration_ms": 17655,
+      "error": null
     },
     {
       "name": "integrity",
       "display_name": "流式一致性",
-      "status": "error",
-      "score": 0.0,
+      "status": "pass",
+      "score": 90.0,
       "weight": 15.0,
-      "details": {},
-      "duration_ms": 2731,
-      "error": "HTTP 403: {\"error\":{\"message\":\"Insufficient user quota, remaining quota: ＄0.000000 (request id: 202612220714173608271718268d9d6sm0RsbuA)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}"
+      "details": {
+        "non_stream_text": "veridrop stream check",
+        "stream_text": "veridrop stream check",
+        "text_match": true,
+        "non_stream_finish_reason": "stop",
+        "stream_finish_reason": "stop",
+        "finish_match": true,
+        "non_stream_usage": {
+          "prompt_tokens": 43,
+          "completion_tokens": 39,
+          "total_tokens": 82,
+          "billing_usage": {
+            "source": "gemini_chat",
+            "semantic": "gemini",
+            "gemini_usage_metadata": {
+              "promptTokenCount": 43,
+              "toolUsePromptTokenCount": 0,
+              "candidatesTokenCount": 6,
+              "totalTokenCount": 82,
+              "thoughtsTokenCount": 33,
+              "cachedContentTokenCount": 0,
+              "promptTokensDetails": [],
+              "toolUsePromptTokensDetails": [],
+              "candidatesTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 6
+                }
+              ]
+            }
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 43,
+            "audio_tokens": 0,
+            "image_tokens": 0
+          },
+          "completion_tokens_details": {
+            "text_tokens": 6,
+            "audio_tokens": 0,
+            "image_tokens": 0,
+            "reasoning_tokens": 33
+          },
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "input_tokens_details": null,
+          "claude_cache_creation_5_m_tokens": 0,
+          "claude_cache_creation_1_h_tokens": 0
+        },
+        "stream_usage": {
+          "prompt_tokens": 43,
+          "completion_tokens": 34,
+          "total_tokens": 77,
+          "billing_usage": {
+            "source": "gemini_chat",
+            "semantic": "gemini",
+            "gemini_usage_metadata": {
+              "promptTokenCount": 43,
+              "toolUsePromptTokenCount": 0,
+              "candidatesTokenCount": 6,
+              "totalTokenCount": 77,
+              "thoughtsTokenCount": 28,
+              "cachedContentTokenCount": 0,
+              "promptTokensDetails": [],
+              "toolUsePromptTokensDetails": [],
+              "candidatesTokensDetails": [
+                {
+                  "modality": "TEXT",
+                  "tokenCount": 6
+                }
+              ]
+            }
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 43,
+            "audio_tokens": 0,
+            "image_tokens": 0
+          },
+          "completion_tokens_details": {
+            "text_tokens": 6,
+            "audio_tokens": 0,
+            "image_tokens": 0,
+            "reasoning_tokens": 28
+          },
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "input_tokens_details": null,
+          "claude_cache_creation_5_m_tokens": 0,
+          "claude_cache_creation_1_h_tokens": 0
+        },
+        "usage_match": false,
+        "stream_chunk_count": 4,
+        "evaluation_zh": "流式与非流式响应基本一致: 文本、结束原因和 usage 三者吻合。"
+      },
+      "duration_ms": 34195,
+      "error": null
     },
     {
       "name": "token_usage",
       "display_name": "Token 用量",
-      "status": "error",
-      "score": 0.0,
+      "status": "pass",
+      "score": 80.0,
       "weight": 10.0,
-      "details": {},
-      "duration_ms": 2996,
-      "error": "HTTP 403: {\"error\":{\"message\":\"Insufficient user quota, remaining quota: ＄0.000000 (request id: 202612220714176259941168268d9d68aAINB5A)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}"
+      "details": {
+        "sub_checks": {
+          "usage_present": {
+            "pass": true,
+            "short_usage": {
+              "prompt_tokens": 39,
+              "completion_tokens": 24,
+              "total_tokens": 63,
+              "billing_usage": {
+                "source": "gemini_chat",
+                "semantic": "gemini",
+                "gemini_usage_metadata": {
+                  "promptTokenCount": 39,
+                  "toolUsePromptTokenCount": 0,
+                  "candidatesTokenCount": 2,
+                  "totalTokenCount": 63,
+                  "thoughtsTokenCount": 22,
+                  "cachedContentTokenCount": 0,
+                  "promptTokensDetails": [],
+                  "toolUsePromptTokensDetails": [],
+                  "candidatesTokensDetails": [
+                    {
+                      "modality": "TEXT",
+                      "tokenCount": 2
+                    }
+                  ]
+                }
+              },
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "text_tokens": 39,
+                "audio_tokens": 0,
+                "image_tokens": 0
+              },
+              "completion_tokens_details": {
+                "text_tokens": 2,
+                "audio_tokens": 0,
+                "image_tokens": 0,
+                "reasoning_tokens": 22
+              },
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "input_tokens_details": null,
+              "claude_cache_creation_5_m_tokens": 0,
+              "claude_cache_creation_1_h_tokens": 0
+            },
+            "long_usage": {
+              "prompt_tokens": 123,
+              "completion_tokens": 46,
+              "total_tokens": 169,
+              "billing_usage": {
+                "source": "gemini_chat",
+                "semantic": "gemini",
+                "gemini_usage_metadata": {
+                  "promptTokenCount": 123,
+                  "toolUsePromptTokenCount": 0,
+                  "candidatesTokenCount": 2,
+                  "totalTokenCount": 169,
+                  "thoughtsTokenCount": 44,
+                  "cachedContentTokenCount": 0,
+                  "promptTokensDetails": [],
+                  "toolUsePromptTokensDetails": [],
+                  "candidatesTokensDetails": [
+                    {
+                      "modality": "TEXT",
+                      "tokenCount": 2
+                    }
+                  ]
+                }
+              },
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "text_tokens": 123,
+                "audio_tokens": 0,
+                "image_tokens": 0
+              },
+              "completion_tokens_details": {
+                "text_tokens": 2,
+                "audio_tokens": 0,
+                "image_tokens": 0,
+                "reasoning_tokens": 44
+              },
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "input_tokens_details": null,
+              "claude_cache_creation_5_m_tokens": 0,
+              "claude_cache_creation_1_h_tokens": 0
+            }
+          },
+          "usage_arithmetic": {
+            "pass": true,
+            "note": "total_tokens 应等于 prompt_tokens + completion_tokens"
+          },
+          "prompt_token_delta": {
+            "short_prompt_tokens": 39,
+            "long_prompt_tokens": 123,
+            "delta": 84,
+            "expected_range": [
+              45,
+              140
+            ],
+            "pass": true
+          },
+          "completion_tokens": {
+            "short_completion_tokens": 24,
+            "long_completion_tokens": 46,
+            "short_text": "ok",
+            "long_text": "ok",
+            "pass": true
+          },
+          "stream_usage": {
+            "non_stream_usage": {
+              "prompt_tokens": 39,
+              "completion_tokens": 24,
+              "total_tokens": 63,
+              "billing_usage": {
+                "source": "gemini_chat",
+                "semantic": "gemini",
+                "gemini_usage_metadata": {
+                  "promptTokenCount": 39,
+                  "toolUsePromptTokenCount": 0,
+                  "candidatesTokenCount": 2,
+                  "totalTokenCount": 63,
+                  "thoughtsTokenCount": 22,
+                  "cachedContentTokenCount": 0,
+                  "promptTokensDetails": [],
+                  "toolUsePromptTokensDetails": [],
+                  "candidatesTokensDetails": [
+                    {
+                      "modality": "TEXT",
+                      "tokenCount": 2
+                    }
+                  ]
+                }
+              },
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "text_tokens": 39,
+                "audio_tokens": 0,
+                "image_tokens": 0
+              },
+              "completion_tokens_details": {
+                "text_tokens": 2,
+                "audio_tokens": 0,
+                "image_tokens": 0,
+                "reasoning_tokens": 22
+              },
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "input_tokens_details": null,
+              "claude_cache_creation_5_m_tokens": 0,
+              "claude_cache_creation_1_h_tokens": 0
+            },
+            "stream_usage": {
+              "prompt_tokens": 39,
+              "completion_tokens": 63,
+              "total_tokens": 102,
+              "billing_usage": {
+                "source": "gemini_chat",
+                "semantic": "gemini",
+                "gemini_usage_metadata": {
+                  "promptTokenCount": 39,
+                  "toolUsePromptTokenCount": 0,
+                  "candidatesTokenCount": 2,
+                  "totalTokenCount": 102,
+                  "thoughtsTokenCount": 61,
+                  "cachedContentTokenCount": 0,
+                  "promptTokensDetails": [],
+                  "toolUsePromptTokensDetails": [],
+                  "candidatesTokensDetails": [
+                    {
+                      "modality": "TEXT",
+                      "tokenCount": 2
+                    }
+                  ]
+                }
+              },
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "text_tokens": 39,
+                "audio_tokens": 0,
+                "image_tokens": 0
+              },
+              "completion_tokens_details": {
+                "text_tokens": 2,
+                "audio_tokens": 0,
+                "image_tokens": 0,
+                "reasoning_tokens": 61
+              },
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "input_tokens_details": null,
+              "claude_cache_creation_5_m_tokens": 0,
+              "claude_cache_creation_1_h_tokens": 0
+            },
+            "stream_chunk_count": 4,
+            "stream_error": null,
+            "pass": false,
+            "note": "stream 与 non-stream 的 usage 偏差超出容忍"
+          }
+        },
+        "evaluation_zh": "Token 用量基本可信: usage 字段完整,total = prompt + completion 自洽,长 prompt 增量合理。"
+      },
+      "duration_ms": 49059,
+      "error": null
     },
     {
       "name": "protocol",
       "display_name": "协议规范性",
-      "status": "skip",
-      "score": 0.0,
+      "status": "pass",
+      "score": 100.0,
       "weight": 15.0,
       "details": {
-        "skip_reason": "no-observations"
+        "observation_count": 11,
+        "critical_issue_count": 0,
+        "issues": [],
+        "evaluation_zh": "Chat Completions 响应字段、id 前缀、finish_reason 等均符合 OpenAI 规范。"
       },
       "duration_ms": null,
       "error": null
     }
   ],
   "performance": {
-    "total_latency_ms": 3022,
-    "ttft_ms": null,
+    "total_latency_ms": 49083,
+    "ttft_ms": 3652,
     "tokens_per_second": null,
     "usage": {
-      "input_tokens": 0,
-      "output_tokens": 0,
+      "input_tokens": 813,
+      "output_tokens": 780,
       "cache_read_input_tokens": null,
       "cache_creation_input_tokens": null,
       "server_tool_use": null
     },
-    "request_count": 7,
+    "request_count": 11,
     "backoff_events": 0
   },
-  "summary": "未达标",
+  "summary": "优秀",
   "run_error": null,
   "self_reported_identity": null,
   "detected_non_anthropic_brands": []
