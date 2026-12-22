@@ -2,8 +2,8 @@ name: Daily Model Authenticity Verification (Veridrop)
 
 on:
   schedule:
-    # 01:00 UTC = 09:00 UTC+8 (Beijing Time) daily
-    - cron: '0 1 * * *'
+    # 01:17 UTC = 09:17 UTC+8 (Beijing Time) daily (off-:00 minute avoids GitHub Actions top-of-hour queue spikes)
+    - cron: '17 1 * * *'
   workflow_dispatch:
 
 permissions:
