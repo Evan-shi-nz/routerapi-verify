@@ -1,0 +1,105 @@
+{
+  "protocol": "gemini",
+  "tier": "protocol",
+  "tier_title": "协议级验证",
+  "tier_message": "本检测通过 OpenAI 兼容协议 (POST /chat/completions) 探测 Gemini 中转站,验证响应字段、tool 调用、结构化输出、流式一致性和 usage 字段是否符合 OpenAI 规范。它不提供加密级模型真伪证明。",
+  "base_url": "https://routerapi.net/v1",
+  "api_key_masked": "[REDACTED]",
+  "target_model": "gemini-4-neon",
+  "mode": "standard",
+  "timestamp": "2026-12-22T07:14:18.013673Z",
+  "total_score": 0.0,
+  "verdict": "failed",
+  "results": [
+    {
+      "name": "basic_request",
+      "display_name": "基础请求",
+      "status": "error",
+      "score": 0.0,
+      "weight": 15.0,
+      "details": {},
+      "duration_ms": 641,
+      "error": "HTTP 403: {\"error\":{\"message\":\"Insufficient user quota, remaining quota: ＄0.000000 (request id: 202612220714152504462278268d9d68R8TL8hk)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}"
+    },
+    {
+      "name": "model_info",
+      "display_name": "模型响应形状",
+      "status": "error",
+      "score": 0.0,
+      "weight": 15.0,
+      "details": {},
+      "duration_ms": 1235,
+      "error": "HTTP 403: {\"error\":{\"message\":\"Insufficient user quota, remaining quota: ＄0.000000 (request id: 202612220714158645279308268d9d6SOhhRl3R)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}"
+    },
+    {
+      "name": "function_calling",
+      "display_name": "函数调用",
+      "status": "error",
+      "score": 0.0,
+      "weight": 15.0,
+      "details": {},
+      "duration_ms": 1846,
+      "error": "HTTP 403: {\"error\":{\"message\":\"Insufficient user quota, remaining quota: ＄0.000000 (request id: 202612220714164593959738268d9d6H8tQVHo6)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}"
+    },
+    {
+      "name": "structured_output",
+      "display_name": "结构化输出",
+      "status": "error",
+      "score": 0.0,
+      "weight": 15.0,
+      "details": {},
+      "duration_ms": 2479,
+      "error": "HTTP 403: {\"error\":{\"message\":\"Insufficient user quota, remaining quota: ＄0.000000 (request id: 202612220714171093297038268d9d6KzkVmh3X)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}"
+    },
+    {
+      "name": "integrity",
+      "display_name": "流式一致性",
+      "status": "error",
+      "score": 0.0,
+      "weight": 15.0,
+      "details": {},
+      "duration_ms": 2731,
+      "error": "HTTP 403: {\"error\":{\"message\":\"Insufficient user quota, remaining quota: ＄0.000000 (request id: 202612220714173608271718268d9d6sm0RsbuA)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}"
+    },
+    {
+      "name": "token_usage",
+      "display_name": "Token 用量",
+      "status": "error",
+      "score": 0.0,
+      "weight": 10.0,
+      "details": {},
+      "duration_ms": 2996,
+      "error": "HTTP 403: {\"error\":{\"message\":\"Insufficient user quota, remaining quota: ＄0.000000 (request id: 202612220714176259941168268d9d68aAINB5A)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}"
+    },
+    {
+      "name": "protocol",
+      "display_name": "协议规范性",
+      "status": "skip",
+      "score": 0.0,
+      "weight": 15.0,
+      "details": {
+        "skip_reason": "no-observations"
+      },
+      "duration_ms": null,
+      "error": null
+    }
+  ],
+  "performance": {
+    "total_latency_ms": 3022,
+    "ttft_ms": null,
+    "tokens_per_second": null,
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_read_input_tokens": null,
+      "cache_creation_input_tokens": null,
+      "server_tool_use": null
+    },
+    "request_count": 7,
+    "backoff_events": 0
+  },
+  "summary": "未达标",
+  "run_error": null,
+  "self_reported_identity": null,
+  "detected_non_anthropic_brands": []
+}
