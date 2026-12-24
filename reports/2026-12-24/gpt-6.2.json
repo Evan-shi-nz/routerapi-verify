@@ -1,0 +1,474 @@
+{
+  "protocol": "openai",
+  "tier": "behavioral",
+  "tier_title": "行为/协议级验证",
+  "tier_message": "本检测无法可靠区分高配模型真品与低配模型伪装。我们检测的是中转站接口是否符合 OpenAI Chat Completions 协议规范、能力是否完整、usage 字段是否符合官方响应形状。",
+  "base_url": "https://routerapi.net/v1",
+  "api_key_masked": "[REDACTED]",
+  "target_model": "gpt-6.2-sol",
+  "mode": "standard",
+  "timestamp": "2026-12-24T07:26:26.427878Z",
+  "total_score": 97.0,
+  "verdict": "passed",
+  "results": [
+    {
+      "name": "basic_request",
+      "display_name": "基础请求",
+      "status": "pass",
+      "score": 100.0,
+      "weight": 15.0,
+      "details": {
+        "response_text": "pong",
+        "object": "chat.completion",
+        "model": "gpt-6.2-sol",
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 5,
+          "total_tokens": 19,
+          "prompt_tokens": 14,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "cached_creation_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "reasoning_budget_exhausted": false
+      },
+      "duration_ms": 2303,
+      "error": null
+    },
+    {
+      "name": "model_consistency",
+      "display_name": "模型一致性",
+      "status": "pass",
+      "score": 80.0,
+      "weight": 15.0,
+      "details": {
+        "request_model": "gpt-6.2-sol",
+        "response_model": "gpt-6.2-sol",
+        "model_match": true,
+        "n_runs": 3,
+        "completion_tokens_seq": [
+          37,
+          29,
+          37
+        ],
+        "stability_cv": 0.11,
+        "stability_label": "suspicious"
+      },
+      "duration_ms": 13590,
+      "error": null
+    },
+    {
+      "name": "function_calling",
+      "display_name": "函数调用",
+      "status": "pass",
+      "score": 100.0,
+      "weight": 15.0,
+      "details": {
+        "sub_checks": {
+          "has_tool_call": {
+            "value": true,
+            "pass": true
+          },
+          "id_prefix": {
+            "value": "call_d81f72a60e3c4d92b544f0c0d72ac37d",
+            "pass": true
+          },
+          "type": {
+            "value": "function",
+            "pass": true
+          },
+          "name": {
+            "value": "get_current_weather",
+            "pass": true
+          },
+          "arguments_json": {
+            "value": {
+              "city": "Boston, MA",
+              "unit": "celsius"
+            },
+            "pass": true
+          }
+        },
+        "finish_reason": "tool_calls"
+      },
+      "duration_ms": 4189,
+      "error": null
+    },
+    {
+      "name": "structured_output",
+      "display_name": "结构化输出",
+      "status": "pass",
+      "score": 100.0,
+      "weight": 15.0,
+      "details": {
+        "response_text": "{\"ok\":true,\"nonce\":\"openai-detector\"}",
+        "parsed": {
+          "ok": true,
+          "nonce": "openai-detector"
+        },
+        "json_parse": true,
+        "schema_match": true,
+        "markdown_json_seen": false,
+        "evaluation_zh": "结构化输出正常: 返回内容是纯 JSON,且字段符合 schema。",
+        "finish_reason": "stop"
+      },
+      "duration_ms": 5240,
+      "error": null
+    },
+    {
+      "name": "integrity",
+      "display_name": "流式一致性",
+      "status": "pass",
+      "score": 100.0,
+      "weight": 15.0,
+      "details": {
+        "non_stream_text": "veridrop stream check",
+        "stream_text": "veridrop stream check",
+        "text_match": true,
+        "non_stream_finish_reason": "stop",
+        "stream_finish_reason": "stop",
+        "finish_match": true,
+        "non_stream_usage": {
+          "completion_tokens": 9,
+          "total_tokens": 24,
+          "prompt_tokens": 15,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "cached_creation_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "stream_usage": {
+          "completion_tokens": 9,
+          "total_tokens": 24,
+          "prompt_tokens": 15,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "cached_creation_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "usage_match": true,
+        "stream_chunk_count": 7
+      },
+      "duration_ms": 10001,
+      "error": null
+    },
+    {
+      "name": "token_billing",
+      "display_name": "Token 计费",
+      "status": "pass",
+      "score": 100.0,
+      "weight": 10.0,
+      "details": {
+        "sub_checks": {
+          "usage_present": {
+            "pass": true,
+            "short_usage": {
+              "completion_tokens": 5,
+              "total_tokens": 16,
+              "prompt_tokens": 11,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "cached_creation_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "long_usage": {
+              "completion_tokens": 5,
+              "total_tokens": 100,
+              "prompt_tokens": 95,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "cached_creation_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            }
+          },
+          "usage_arithmetic": {
+            "pass": true,
+            "note": "total_tokens 应等于 prompt_tokens + completion_tokens"
+          },
+          "prompt_token_delta": {
+            "short_prompt_tokens": 11,
+            "long_prompt_tokens": 95,
+            "delta": 84,
+            "expected_range": [
+              45,
+              130
+            ],
+            "pass": true
+          },
+          "completion_tokens": {
+            "short_completion_tokens": 5,
+            "long_completion_tokens": 5,
+            "short_text": "ok",
+            "long_text": "ok",
+            "pass": true
+          },
+          "stream_usage": {
+            "non_stream_usage": {
+              "completion_tokens": 5,
+              "total_tokens": 16,
+              "prompt_tokens": 11,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "cached_creation_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "stream_usage": {
+              "completion_tokens": 5,
+              "total_tokens": 16,
+              "prompt_tokens": 11,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "cached_creation_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            },
+            "stream_chunk_count": 3,
+            "stream_error": null,
+            "pass": true,
+            "note": ""
+          },
+          "normal_usage": {
+            "comparison_available": false,
+            "pass": true,
+            "score": 100.0,
+            "note": "仅做本次响应自洽检查"
+          }
+        },
+        "risk_level": "low",
+        "evaluation_zh": "Token 数基本可信: usage 加法自洽,加长文本带来的 token 增量合理,流式和非流式统计也能对上。"
+      },
+      "duration_ms": 13367,
+      "error": null
+    },
+    {
+      "name": "protocol",
+      "display_name": "协议规范性",
+      "status": "pass",
+      "score": 100.0,
+      "weight": 15.0,
+      "details": {
+        "observation_count": 9,
+        "critical_issue_count": 0,
+        "major_issue_count": 0,
+        "issues": [],
+        "fingerprints": [
+          {
+            "id_prefix": "chatcmpl-",
+            "object": "chat.completion",
+            "model": "gpt-6.2-sol",
+            "finish_reasons": [
+              "stop"
+            ],
+            "system_fingerprint_present": false,
+            "tool_call_id_prefixes": [],
+            "usage_keys": [
+              "completion_tokens",
+              "completion_tokens_details",
+              "prompt_tokens",
+              "prompt_tokens_details",
+              "total_tokens"
+            ]
+          },
+          {
+            "id_prefix": "chatcmpl-",
+            "object": "chat.completion",
+            "model": "gpt-6.2-sol",
+            "finish_reasons": [
+              "stop"
+            ],
+            "system_fingerprint_present": false,
+            "tool_call_id_prefixes": [],
+            "usage_keys": [
+              "completion_tokens",
+              "completion_tokens_details",
+              "prompt_tokens",
+              "prompt_tokens_details",
+              "total_tokens"
+            ]
+          },
+          {
+            "id_prefix": "chatcmpl-",
+            "object": "chat.completion",
+            "model": "gpt-6.2-sol",
+            "finish_reasons": [
+              "tool_calls"
+            ],
+            "system_fingerprint_present": false,
+            "tool_call_id_prefixes": [
+              "call_"
+            ],
+            "usage_keys": [
+              "completion_tokens",
+              "completion_tokens_details",
+              "prompt_tokens",
+              "prompt_tokens_details",
+              "total_tokens"
+            ]
+          },
+          {
+            "id_prefix": "chatcmpl-",
+            "object": "chat.completion",
+            "model": "gpt-6.2-sol",
+            "finish_reasons": [
+              "stop"
+            ],
+            "system_fingerprint_present": false,
+            "tool_call_id_prefixes": [],
+            "usage_keys": [
+              "completion_tokens",
+              "completion_tokens_details",
+              "prompt_tokens",
+              "prompt_tokens_details",
+              "total_tokens"
+            ]
+          },
+          {
+            "id_prefix": "chatcmpl-",
+            "object": "chat.completion",
+            "model": "gpt-6.2-sol",
+            "finish_reasons": [
+              "stop"
+            ],
+            "system_fingerprint_present": false,
+            "tool_call_id_prefixes": [],
+            "usage_keys": [
+              "completion_tokens",
+              "completion_tokens_details",
+              "prompt_tokens",
+              "prompt_tokens_details",
+              "total_tokens"
+            ]
+          },
+          {
+            "id_prefix": "chatcmpl-",
+            "object": "chat.completion",
+            "model": "gpt-6.2-sol",
+            "finish_reasons": [
+              "stop"
+            ],
+            "system_fingerprint_present": false,
+            "tool_call_id_prefixes": [],
+            "usage_keys": [
+              "completion_tokens",
+              "completion_tokens_details",
+              "prompt_tokens",
+              "prompt_tokens_details",
+              "total_tokens"
+            ]
+          },
+          {
+            "id_prefix": "chatcmpl-",
+            "object": "chat.completion",
+            "model": "gpt-6.2-sol",
+            "finish_reasons": [
+              "stop"
+            ],
+            "system_fingerprint_present": false,
+            "tool_call_id_prefixes": [],
+            "usage_keys": [
+              "completion_tokens",
+              "completion_tokens_details",
+              "prompt_tokens",
+              "prompt_tokens_details",
+              "total_tokens"
+            ]
+          },
+          {
+            "id_prefix": "chatcmpl-",
+            "object": "chat.completion",
+            "model": "gpt-6.2-sol",
+            "finish_reasons": [
+              "stop"
+            ],
+            "system_fingerprint_present": false,
+            "tool_call_id_prefixes": [],
+            "usage_keys": [
+              "completion_tokens",
+              "completion_tokens_details",
+              "prompt_tokens",
+              "prompt_tokens_details",
+              "total_tokens"
+            ]
+          },
+          {
+            "id_prefix": "chatcmpl-",
+            "object": "chat.completion",
+            "model": "gpt-6.2-sol",
+            "finish_reasons": [
+              "stop"
+            ],
+            "system_fingerprint_present": false,
+            "tool_call_id_prefixes": [],
+            "usage_keys": [
+              "completion_tokens",
+              "completion_tokens_details",
+              "prompt_tokens",
+              "prompt_tokens_details",
+              "total_tokens"
+            ]
+          }
+        ]
+      },
+      "duration_ms": null,
+      "error": null
+    },
+    {
+      "name": "long_context",
+      "display_name": "长上下文真实性",
+      "status": "skip",
+      "score": 0.0,
+      "weight": 15.0,
+      "details": {
+        "skip_reason": "mode-excluded"
+      },
+      "duration_ms": null,
+      "error": null
+    }
+  ],
+  "performance": {
+    "total_latency_ms": 13609,
+    "ttft_ms": 2071,
+    "tokens_per_second": null,
+    "usage": {
+      "input_tokens": 345,
+      "output_tokens": 188,
+      "cache_read_input_tokens": null,
+      "cache_creation_input_tokens": null,
+      "server_tool_use": null
+    },
+    "request_count": 11,
+    "backoff_events": 0
+  },
+  "summary": "优秀",
+  "run_error": null,
+  "self_reported_identity": null,
+  "detected_non_anthropic_brands": []
+}
