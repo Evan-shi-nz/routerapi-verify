@@ -1,0 +1,120 @@
+{
+  "protocol": "gemini",
+  "tier": "protocol",
+  "tier_title": "协议级验证",
+  "tier_message": "本检测通过 OpenAI 兼容协议 (POST /chat/completions) 探测 Gemini 中转站,验证响应字段、tool 调用、结构化输出、流式一致性和 usage 字段是否符合 OpenAI 规范。它不提供加密级模型真伪证明。",
+  "base_url": "https://routerapi.net/v1",
+  "api_key_masked": "[REDACTED]",
+  "target_model": "gemini-4-neon",
+  "mode": "standard",
+  "timestamp": "2026-12-30T07:59:01.454799Z",
+  "total_score": 15.0,
+  "verdict": "failed",
+  "results": [
+    {
+      "name": "basic_request",
+      "display_name": "基础请求",
+      "status": "error",
+      "score": 0.0,
+      "weight": 15.0,
+      "details": {
+        "timeout_s": 120.0
+      },
+      "duration_ms": null,
+      "error": "overall timeout"
+    },
+    {
+      "name": "model_info",
+      "display_name": "模型响应形状",
+      "status": "error",
+      "score": 0.0,
+      "weight": 15.0,
+      "details": {
+        "timeout_s": 120.0
+      },
+      "duration_ms": null,
+      "error": "overall timeout"
+    },
+    {
+      "name": "function_calling",
+      "display_name": "函数调用",
+      "status": "error",
+      "score": 0.0,
+      "weight": 15.0,
+      "details": {
+        "timeout_s": 120.0
+      },
+      "duration_ms": null,
+      "error": "overall timeout"
+    },
+    {
+      "name": "structured_output",
+      "display_name": "结构化输出",
+      "status": "error",
+      "score": 0.0,
+      "weight": 15.0,
+      "details": {
+        "timeout_s": 120.0
+      },
+      "duration_ms": null,
+      "error": "overall timeout"
+    },
+    {
+      "name": "integrity",
+      "display_name": "流式一致性",
+      "status": "error",
+      "score": 0.0,
+      "weight": 15.0,
+      "details": {
+        "timeout_s": 120.0
+      },
+      "duration_ms": null,
+      "error": "overall timeout"
+    },
+    {
+      "name": "token_usage",
+      "display_name": "Token 用量",
+      "status": "error",
+      "score": 0.0,
+      "weight": 10.0,
+      "details": {
+        "timeout_s": 120.0
+      },
+      "duration_ms": null,
+      "error": "overall timeout"
+    },
+    {
+      "name": "protocol",
+      "display_name": "协议规范性",
+      "status": "pass",
+      "score": 100.0,
+      "weight": 15.0,
+      "details": {
+        "observation_count": 3,
+        "critical_issue_count": 0,
+        "issues": [],
+        "evaluation_zh": "Chat Completions 响应字段、id 前缀、finish_reason 等均符合 OpenAI 规范。"
+      },
+      "duration_ms": null,
+      "error": null
+    }
+  ],
+  "performance": {
+    "total_latency_ms": 120013,
+    "ttft_ms": null,
+    "tokens_per_second": null,
+    "usage": {
+      "input_tokens": 214,
+      "output_tokens": 201,
+      "cache_read_input_tokens": null,
+      "cache_creation_input_tokens": null,
+      "server_tool_use": null
+    },
+    "request_count": 8,
+    "backoff_events": 3
+  },
+  "summary": "未达标",
+  "run_error": null,
+  "self_reported_identity": null,
+  "detected_non_anthropic_brands": []
+}

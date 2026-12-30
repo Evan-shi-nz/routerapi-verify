@@ -1,0 +1,202 @@
+{
+  "protocol": "openai",
+  "tier": "behavioral",
+  "tier_title": "行为/协议级验证",
+  "tier_message": "本检测无法可靠区分高配模型真品与低配模型伪装。我们检测的是中转站接口是否符合 OpenAI Chat Completions 协议规范、能力是否完整、usage 字段是否符合官方响应形状。",
+  "base_url": "https://routerapi.net/v1",
+  "api_key_masked": "[REDACTED]",
+  "target_model": "gpt-6.2-sol",
+  "mode": "standard",
+  "timestamp": "2026-12-30T07:56:31.118956Z",
+  "total_score": 15.0,
+  "verdict": "failed",
+  "results": [
+    {
+      "name": "basic_request",
+      "display_name": "基础请求",
+      "status": "error",
+      "score": 0.0,
+      "weight": 15.0,
+      "details": {
+        "timeout_s": 120.0
+      },
+      "duration_ms": null,
+      "error": "overall timeout"
+    },
+    {
+      "name": "model_consistency",
+      "display_name": "模型一致性",
+      "status": "error",
+      "score": 0.0,
+      "weight": 15.0,
+      "details": {
+        "timeout_s": 120.0
+      },
+      "duration_ms": null,
+      "error": "overall timeout"
+    },
+    {
+      "name": "function_calling",
+      "display_name": "函数调用",
+      "status": "error",
+      "score": 0.0,
+      "weight": 15.0,
+      "details": {
+        "timeout_s": 120.0
+      },
+      "duration_ms": null,
+      "error": "overall timeout"
+    },
+    {
+      "name": "structured_output",
+      "display_name": "结构化输出",
+      "status": "error",
+      "score": 0.0,
+      "weight": 15.0,
+      "details": {
+        "timeout_s": 120.0
+      },
+      "duration_ms": null,
+      "error": "overall timeout"
+    },
+    {
+      "name": "integrity",
+      "display_name": "流式一致性",
+      "status": "error",
+      "score": 0.0,
+      "weight": 15.0,
+      "details": {
+        "timeout_s": 120.0
+      },
+      "duration_ms": null,
+      "error": "overall timeout"
+    },
+    {
+      "name": "token_billing",
+      "display_name": "Token 计费",
+      "status": "error",
+      "score": 0.0,
+      "weight": 10.0,
+      "details": {
+        "timeout_s": 120.0
+      },
+      "duration_ms": null,
+      "error": "overall timeout"
+    },
+    {
+      "name": "protocol",
+      "display_name": "协议规范性",
+      "status": "pass",
+      "score": 100.0,
+      "weight": 15.0,
+      "details": {
+        "observation_count": 4,
+        "critical_issue_count": 0,
+        "major_issue_count": 0,
+        "issues": [],
+        "fingerprints": [
+          {
+            "id_prefix": "chatcmpl-",
+            "object": "chat.completion",
+            "model": "gpt-6.2-sol",
+            "finish_reasons": [
+              "stop"
+            ],
+            "system_fingerprint_present": false,
+            "tool_call_id_prefixes": [],
+            "usage_keys": [
+              "completion_tokens",
+              "completion_tokens_details",
+              "prompt_tokens",
+              "prompt_tokens_details",
+              "total_tokens"
+            ]
+          },
+          {
+            "id_prefix": "chatcmpl-",
+            "object": "chat.completion",
+            "model": "gpt-6.2-sol",
+            "finish_reasons": [
+              "stop"
+            ],
+            "system_fingerprint_present": false,
+            "tool_call_id_prefixes": [],
+            "usage_keys": [
+              "completion_tokens",
+              "completion_tokens_details",
+              "prompt_tokens",
+              "prompt_tokens_details",
+              "total_tokens"
+            ]
+          },
+          {
+            "id_prefix": "chatcmpl-",
+            "object": "chat.completion",
+            "model": "gpt-6.2-sol",
+            "finish_reasons": [
+              "stop"
+            ],
+            "system_fingerprint_present": false,
+            "tool_call_id_prefixes": [],
+            "usage_keys": [
+              "completion_tokens",
+              "completion_tokens_details",
+              "prompt_tokens",
+              "prompt_tokens_details",
+              "total_tokens"
+            ]
+          },
+          {
+            "id_prefix": "chatcmpl-",
+            "object": "chat.completion",
+            "model": "gpt-6.2-sol",
+            "finish_reasons": [
+              "stop"
+            ],
+            "system_fingerprint_present": false,
+            "tool_call_id_prefixes": [],
+            "usage_keys": [
+              "completion_tokens",
+              "completion_tokens_details",
+              "prompt_tokens",
+              "prompt_tokens_details",
+              "total_tokens"
+            ]
+          }
+        ]
+      },
+      "duration_ms": null,
+      "error": null
+    },
+    {
+      "name": "long_context",
+      "display_name": "长上下文真实性",
+      "status": "skip",
+      "score": 0.0,
+      "weight": 15.0,
+      "details": {
+        "skip_reason": "mode-excluded"
+      },
+      "duration_ms": null,
+      "error": null
+    }
+  ],
+  "performance": {
+    "total_latency_ms": 120008,
+    "ttft_ms": null,
+    "tokens_per_second": null,
+    "usage": {
+      "input_tokens": 171,
+      "output_tokens": 49,
+      "cache_read_input_tokens": null,
+      "cache_creation_input_tokens": null,
+      "server_tool_use": null
+    },
+    "request_count": 13,
+    "backoff_events": 6
+  },
+  "summary": "未达标",
+  "run_error": null,
+  "self_reported_identity": null,
+  "detected_non_anthropic_brands": []
+}
