@@ -1,0 +1,105 @@
+{
+  "protocol": "gemini",
+  "tier": "protocol",
+  "tier_title": "协议级验证",
+  "tier_message": "本检测通过 OpenAI 兼容协议 (POST /chat/completions) 探测 Gemini 中转站,验证响应字段、tool 调用、结构化输出、流式一致性和 usage 字段是否符合 OpenAI 规范。它不提供加密级模型真伪证明。",
+  "base_url": "https://routerapi.net/v1",
+  "api_key_masked": "[REDACTED]",
+  "target_model": "gemini-4-neon",
+  "mode": "standard",
+  "timestamp": "2026-12-31T07:57:14.380377Z",
+  "total_score": 0.0,
+  "verdict": "failed",
+  "results": [
+    {
+      "name": "basic_request",
+      "display_name": "基础请求",
+      "status": "error",
+      "score": 0.0,
+      "weight": 15.0,
+      "details": {},
+      "duration_ms": 12866,
+      "error": "HTTP 503: {\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model gemini-4-neon under group gemini (distributor) (request id: 202612310757133249117808268d9d6HLLBeLcN)\",\"type\":\"new_api_error"
+    },
+    {
+      "name": "model_info",
+      "display_name": "模型响应形状",
+      "status": "error",
+      "score": 0.0,
+      "weight": 15.0,
+      "details": {},
+      "duration_ms": 12548,
+      "error": "HTTP 503: {\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model gemini-4-neon under group gemini (distributor) (request id: 202612310757130961255338268d9d6nCAgXZYl)\",\"type\":\"new_api_error"
+    },
+    {
+      "name": "function_calling",
+      "display_name": "函数调用",
+      "status": "error",
+      "score": 0.0,
+      "weight": 15.0,
+      "details": {},
+      "duration_ms": 12337,
+      "error": "HTTP 503: {\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model gemini-4-neon under group gemini (distributor) (request id: 202612310757128849126268268d9d65ASW9uAt)\",\"type\":\"new_api_error"
+    },
+    {
+      "name": "structured_output",
+      "display_name": "结构化输出",
+      "status": "error",
+      "score": 0.0,
+      "weight": 15.0,
+      "details": {},
+      "duration_ms": 13427,
+      "error": "HTTP 503: {\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model gemini-4-neon under group gemini (distributor) (request id: 202612310757139004203358268d9d6MQdrObCQ)\",\"type\":\"new_api_error"
+    },
+    {
+      "name": "integrity",
+      "display_name": "流式一致性",
+      "status": "error",
+      "score": 0.0,
+      "weight": 15.0,
+      "details": {},
+      "duration_ms": 13144,
+      "error": "HTTP 503: {\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model gemini-4-neon under group gemini (distributor) (request id: 202612310757136069609588268d9d6s1e4cdKf)\",\"type\":\"new_api_error"
+    },
+    {
+      "name": "token_usage",
+      "display_name": "Token 用量",
+      "status": "error",
+      "score": 0.0,
+      "weight": 10.0,
+      "details": {},
+      "duration_ms": 12097,
+      "error": "HTTP 503: {\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model gemini-4-neon under group gemini (distributor) (request id: 202612310757125320914648268d9d6wC23uWDZ)\",\"type\":\"new_api_error"
+    },
+    {
+      "name": "protocol",
+      "display_name": "协议规范性",
+      "status": "skip",
+      "score": 0.0,
+      "weight": 15.0,
+      "details": {
+        "skip_reason": "no-observations"
+      },
+      "duration_ms": null,
+      "error": null
+    }
+  ],
+  "performance": {
+    "total_latency_ms": 13441,
+    "ttft_ms": null,
+    "tokens_per_second": null,
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_read_input_tokens": null,
+      "cache_creation_input_tokens": null,
+      "server_tool_use": null
+    },
+    "request_count": 25,
+    "backoff_events": 18
+  },
+  "summary": "检测无效: 中转站没有当前模型的可用渠道,或该模型名称不被此中转站支持。 请更换该站已开通的模型后重新检测。",
+  "run_error": "检测无效: 中转站没有当前模型的可用渠道,或该模型名称不被此中转站支持。 请更换该站已开通的模型后重新检测。",
+  "self_reported_identity": null,
+  "detected_non_anthropic_brands": []
+}
